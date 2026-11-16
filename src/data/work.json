@@ -1,6 +1,23 @@
 [
   {
     "n": "01",
+    "title": "PromptScope",
+    "thesis": "A prompt you can defend, not just a longer prompt.",
+    "context": "A guided studio that turns a rough idea into a structured prompt for an AI agent, then scores the result on eight dimensions so a revision can be compared with the version before it. Runs in Demo Mode without an API key.",
+    "meta": ["Independent build", "Next.js · TypeScript", "2026"],
+    "type": "Independent build",
+    "href": "https://github.com/FerdinandLauren/Prompt-Scope",
+    "cta": "Open the repository",
+    "facts": [
+      ["Built", "Guided discovery, prompt generation, eight-dimension analyzer, improver and version comparison"],
+      ["Stack", "Next.js 16 · React 19 · TypeScript (strict)"],
+      ["Tested", "293 Vitest tests, plus Puppeteer harnesses for the guided flow"],
+      ["Boundary", "Demo Mode reasons over keywords; no claim that a prompt improves model output"]
+    ],
+    "visual": "prompt"
+  },
+  {
+    "n": "02",
     "title": "GYM-QR",
     "thesis": "One session per member. One key per locker.",
     "context": "A gym records attendance in a paper book and hands out locker keys with no record of who holds them. I designed the system that replaces both, then wrote the requirements, the state rules and the acceptance tests before the code.",
@@ -17,51 +34,52 @@
     "visual": "states"
   },
   {
-    "n": "02",
-    "title": "Prak_WebLanjut",
-    "thesis": "The first time a request had to travel through a whole system.",
-    "context": "Coursework for Web Lanjut: a Laravel application built commit by commit, a landing page, routes and views, then a form that posts and validates.",
-    "meta": ["Coursework", "Laravel", "2024"],
-    "type": "Coursework",
-    "href": "https://github.com/FerdinandLauren/Prak_WebLanjut",
-    "cta": "Open the repository",
-    "facts": [
-      ["Built", "Landing page, route and view layer, form handling"],
-      ["Stack", "PHP · Laravel · Blade"],
-      ["Learned", "Where validation belongs when more than one screen is involved"]
-    ],
-    "visual": "flow"
-  },
-  {
     "n": "03",
-    "title": "UAS-DSP",
-    "thesis": "Reading a dataset carefully enough to say what it does not prove.",
-    "context": "Final exam notebook for digital signal processing: consumer price data, cleaning, comparison, and a written interpretation of what the numbers can and cannot support.",
-    "meta": ["Coursework", "Python · Jupyter", "2025"],
-    "type": "Coursework",
-    "href": "https://github.com/FerdinandLauren/UAS-DSP",
+    "title": "Business Analyst Workbench",
+    "thesis": "Turn a sentence of complaint into a requirement someone can review.",
+    "context": "A Streamlit tool that reads plain-language business notes and drafts candidate requirements, a BRD, process-gap observations and UAT scenarios, in English or Indonesian. Rule-based by default, so no data leaves the machine.",
+    "meta": ["Portfolio prototype", "Python · Streamlit", "2026"],
+    "type": "Portfolio prototype",
+    "href": "https://github.com/FerdinandLauren/business-analyst-workbench",
     "cta": "Open the repository",
     "facts": [
-      ["Contents", "Analysis notebook, prediction table, two source datasets"],
-      ["Stack", "Python · pandas · Jupyter"],
-      ["Learned", "A conclusion is only as good as the column you did not check"]
+      ["Output", "Requirements, BRD draft, process gaps, UAT scenarios, CSV and Markdown export"],
+      ["Engine", "Deterministic dictionaries; optional user-supplied AI key with local fallback"],
+      ["Boundary", "Heuristic classifier; every draft still needs stakeholder review"]
     ],
-    "visual": "table"
+    "visual": "notes"
   },
   {
     "n": "04",
-    "title": "pastebin",
-    "thesis": "Designing the schema first made every interface decision obvious.",
-    "context": "A paste service clone: a SQL schema, server routes and a Tailwind interface, built to understand what a small product needs before it needs features.",
-    "meta": ["Coursework", "SQL · Tailwind", "2024"],
-    "type": "Coursework",
-    "href": "https://github.com/FerdinandLauren/pastebin",
+    "title": "Arunika Flow",
+    "thesis": "One request, one route, one deadline, one history.",
+    "context": "A business process automation system that replaces email-and-spreadsheet approvals with configurable forms, versioned sequential approvals, per-stage SLA and an append-only audit trail. Built for a fictional industrial company.",
+    "meta": ["Independent build", "Laravel · Livewire", "2026"],
+    "type": "Independent build",
+    "href": "https://github.com/FerdinandLauren/Business-Process-Automation-System",
     "cta": "Open the repository",
     "facts": [
-      ["Built", "SQL schema, routes, Tailwind interface"],
-      ["Stack", "PHP · SQL · Tailwind CSS"],
-      ["Learned", "The data model is the design document nobody reads until it is wrong"]
+      ["Built", "Dynamic forms, versioned approval engine, seven roles, five live reports"],
+      ["Tested", "103 tests, 339 assertions, all passing"],
+      ["Boundary", "Fictional company; SQLite only; no deployment claimed"]
     ],
-    "visual": "schema"
+    "visual": "route"
+  },
+  {
+    "n": "05",
+    "title": "BI & Decision Support",
+    "thesis": "Every number computed, no chart value typed by hand.",
+    "context": "A decision-support workspace for a fictional B2B distributor: executive KPIs, then sales, inventory, operations and finance views over one SQLite dataset, with rule-based insights and a suggested action for each risk.",
+    "meta": ["Independent build", "Next.js · Prisma · SQLite", "2026"],
+    "type": "Independent build",
+    "href": "https://github.com/FerdinandLauren/Business-Intelligence-Decision-Support-Dashboard",
+    "cta": "Open the repository",
+    "facts": [
+      ["Built", "Six routes: dashboard, sales, inventory, operations, finance, data management"],
+      ["Stack", "Next.js 16 · TypeScript · Prisma · SQLite · Recharts"],
+      ["Tested", "87 unit and validation tests, 19 browser and API tests"],
+      ["Boundary", "Fictional dataset; no AI service; transactional import commit not covered by tests"]
+    ],
+    "visual": "kpi"
   }
 ]

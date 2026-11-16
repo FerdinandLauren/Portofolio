@@ -25,7 +25,7 @@ src/
   data/site.json                 # name, positioning, contact, the 4-stage working approach
   data/projects/gym-qr.json      # the GYM-QR case study (all copy + evidence + metrics)
   data/projects/supporting.json  # the "also in the drawer" list, one entry per project
-  data/work.json                 # curated index: featured entry + three selected projects
+  data/work.json                 # curated index: featured entry + four selected projects
   lib/decision-lab.mjs           # decision rules used by the Lab, plus the 4 scenarios
   components/Approach.astro      # selectable observe → define → design → verify panels
   components/CaseFileTeaser.astro# the featured case file band on the home page

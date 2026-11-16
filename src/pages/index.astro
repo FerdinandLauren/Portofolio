@@ -6,13 +6,22 @@ import '../styles/desk.css';
 import site from '../data/site.json';
 import work from '../data/work.json';
 import supporting from '../data/projects/supporting.json';
-import gym from '../data/projects/gym-qr.json';
 
 const featured = work[0];
 const rest = work.slice(1);
 const alsoDone = supporting.filter(p => !work.some(w => w.title === p.name));
 const root = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const caseHref = `${root}work/gym-qr/`;
+
+// Internal case-study links need the deploy base path and a trailing slash;
+// external repository links are used as they are.
+const hrefFor = (href: string) =>
+  href.startsWith('http') ? href : `${root}${href.replace(/^\/+/, '').replace(/\/+$/, '')}/`;
+const isExternal = (href: string) => href.startsWith('http');
+
+const featuredHref = hrefFor(featured.href);
+const featuredAttrs = isExternal(featured.href)
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {};
 
 const scenes = [
   ['01', 'About', 'doc-about', 'about', 'Notebook'],
@@ -201,7 +210,7 @@ const scenes = [
         <div class="dpanel__body">
           <!-- featured -->
           <article class="dproject">
-            <h3 class="dproject__title"><a href={caseHref}>{featured.title}</a></h3>
+            <h3 class="dproject__title"><a href={featuredHref} {...featuredAttrs}>{featured.title}</a></h3>
             <p class="dproject__thesis">{featured.thesis}</p>
             <p class="dpanel__flag">{featured.type}</p>
             <p class="dproject__ctx">{featured.context}</p>
@@ -209,24 +218,24 @@ const scenes = [
               {featured.facts.map(([k,v]:[string,string]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
             </dl>
             <p class="dproject__links">
-              <a href={caseHref}>Read the case study →</a>
-              <a href={gym.repository} target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
+              <a href={featuredHref} {...featuredAttrs}>{featured.cta} <span aria-hidden="true">→</span></a>
             </p>
           </article>
 
           <!-- rest -->
           {rest.map(item => {
-            const ext = item.href.startsWith('http');
+            const ext = isExternal(item.href);
+            const href = hrefFor(item.href);
             const attrs = ext ? { target:'_blank', rel:'noopener noreferrer' } : {};
             return (
               <article class="dproject dproject--sub">
-                <h4 class="dproject__title"><a href={item.href} {...attrs}>{item.title}</a></h4>
+                <h4 class="dproject__title"><a href={href} {...attrs}>{item.title}</a></h4>
                 <p class="dproject__thesis">{item.thesis}</p>
                 <p class="dproject__ctx">{item.context}</p>
                 <dl class="dpanel__facts dpanel__facts--tight">
                   {item.facts.map(([k,v]:[string,string]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
                 </dl>
-                <a class="dproject__link" href={item.href} {...attrs}>{item.cta} →</a>
+                <a class="dproject__link" href={href} {...attrs}>{item.cta} →</a>
               </article>
             );
           })}
