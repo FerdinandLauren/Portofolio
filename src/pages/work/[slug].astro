@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CaseStudy from '../../components/CaseStudy.astro';
+import PromptCaseStudy from '../../components/PromptCaseStudy.astro';
 
 // Every JSON file in src/data/projects/ (except the supporting list) becomes a case study
-// at /work/<slug>.
+// at /work/<slug>. The document layout follows the project's schema.
 export async function getStaticPaths() {
   const files = import.meta.glob('../../data/projects/*.json', { eager: true });
   return Object.entries(files)
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const Body = project.schema === 'promptscope' ? PromptCaseStudy : CaseStudy;
 ---
 
 <Base
@@ -22,5 +24,5 @@ const { project } = Astro.props;
   description={`${project.subtitle}. ${project.typeLabel}.`}
   bodyClass="is-casefile"
 >
-  <CaseStudy project={project} heading="h1" />
+  <Body project={project} heading="h1" />
 </Base>

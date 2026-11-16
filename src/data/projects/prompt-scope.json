@@ -1,0 +1,109 @@
+{
+  "slug": "prompt-scope",
+  "schema": "promptscope",
+  "caseNo": "002",
+  "title": "PromptScope",
+  "subtitle": "A guided prompt-engineering and AI-agent instruction studio",
+  "thesis": "A prompt you can defend, not just a longer prompt.",
+  "role": "Product definition, system design, full-stack implementation, verification",
+  "period": "2026",
+  "typeLabel": "Independent build, portfolio project",
+  "status": "Feature-complete build; Demo Mode runs without an API key; no public deployment claimed",
+  "repository": "https://github.com/FerdinandLauren/Prompt-Scope",
+  "stack": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Zod", "Vitest"],
+  "boundary": "PromptScope is an independent portfolio build, not client work. It has not been deployed publicly, no user study was run, and no measured improvement in prompt quality is claimed. Scores are model-assisted diagnostics, not a universal measurement. Demo Mode is deterministic and labelled as such.",
+
+  "problem": {
+    "context": "Most prompt tools optimise for output volume: a short idea goes in, a much longer prompt comes out. The person still cannot say which sentence carries the requirement, which two sentences contradict each other, or whether the revision improved anything. Naming a coding agent adds a second gap: the agent needs an operating agreement, that is, what to inspect, what it may change, how to verify, and what to report. A generic \u201cbuild me an app\u201d prompt contains none of it.",
+    "failures": [
+      { "id": "P1", "symptom": "The prompt grows, but the reason does not.", "consequence": "A revision adds words without adding evidence; there is no before/after measurement." },
+      { "id": "P2", "symptom": "The score comes from the thing being scored.", "consequence": "A model asked to grade its own prompt can reward style rather than coverage, and the number cannot be audited." },
+      { "id": "P3", "symptom": "Unknowns become plausible facts.", "consequence": "A gap is filled with something that reads like a requirement, and nobody can tell it was never confirmed." },
+      { "id": "P4", "symptom": "A key requirement excludes the reviewer.", "consequence": "A tool that only works with a paid API key cannot be opened by a recruiter or a teammate without one." }
+    ],
+    "question": "Can the tool show its work, including the parts it does not know, and still be usable with no key at all?"
+  },
+
+  "constraints": [
+    { "id": "C1", "name": "No key, no dead end", "detail": "Demo Mode must run the whole workflow locally, and every result is labelled DEMO DATA." },
+    { "id": "C2", "name": "Compare like with like", "detail": "Both modes share one rubric, schema and interface; two prompts are comparable only within the same mode." },
+    { "id": "C3", "name": "The server owns the total", "detail": "The browser never supplies the overall score and a model's self-reported total is not trusted; the app computes the mean of the eight dimensions." },
+    { "id": "C4", "name": "Assumptions stay labelled", "detail": "Every brief section is Your input, Assumption or Recommendation; an unanswered area becomes an open question, not a guess." },
+    { "id": "C5", "name": "A failure must not look like output", "detail": "When a live call fails, the local fallback is labelled \u201cLocal draft \u2014 not an AI response\u201d." },
+    { "id": "C6", "name": "Local by default", "detail": "History, versions and comparisons live in one browser profile; keys default to sessionStorage and can be cleared." }
+  ],
+
+  "design": {
+    "pipeline": [
+      { "n": "01", "name": "Idea", "what": "Plain-language input, or a sample from any of the 20 categories; a soft question budget of 3 to 12." },
+      { "n": "02", "name": "Understanding", "what": "Detected domain, complexity, explicit requirements, ambiguities and missing information." },
+      { "n": "03", "name": "Interview", "what": "One prioritised question at a time. \u201cI don't know\u201d returns a recommendation recorded as an assumption; \u201cSkip\u201d leaves the area open." },
+      { "n": "04", "name": "Brief", "what": "An editable project brief with labelled sections and a visible list of open questions." },
+      { "n": "05", "name": "Tuning", "what": "Four depths and seven target-agent profiles; depth is recommended from brief complexity." },
+      { "n": "06", "name": "Prompt", "what": "A sectioned prompt with per-section copy, copy-all, Markdown export, save and regenerate." },
+      { "n": "07", "name": "Measure", "what": "Eight-dimension analysis, an improved revision that preserves the original, and a before/after radar chart." }
+    ],
+    "dimensions": [
+      { "name": "Clarity", "what": "Whether the instructions are understandable, ordered and unambiguous." },
+      { "name": "Context", "what": "Whether background, audience and purpose are supplied." },
+      { "name": "Specificity", "what": "Whether requirements are detailed enough to guide a concrete output." },
+      { "name": "Visual Direction", "what": "Whether style, mood, palette and references are defined; labelled Architecture for backend work." },
+      { "name": "Composition", "what": "Whether layout, hierarchy, grid, spacing and responsive behaviour are clear." },
+      { "name": "Typography", "what": "Whether type roles, scale and readability are specified." },
+      { "name": "Constraints", "what": "Whether limits, exclusions and required conditions are explicit." },
+      { "name": "Output Definition", "what": "Whether the deliverable, format and response expectations are defined." }
+    ],
+    "taxonomy": [
+      { "label": "Categories", "value": "20, across 5 groups with their own rubric copy and section templates" },
+      { "label": "Rubric axes", "value": "8 stable keys; labels adapt to the category group" },
+      { "label": "Depths", "value": "Concise, Balanced, Detailed, Comprehensive" },
+      { "label": "Target agents", "value": "7 profiles, from general assistant to coding agent" }
+    ],
+    "decisions": [
+      { "id": "D1", "decision": "Keep the eight axis keys stable across every category", "reason": "Stored evaluations and comparisons stay valid when the category changes", "rejected": "A different rubric per category" },
+      { "id": "D2", "decision": "Ship a deterministic Demo Mode instead of hiding the tool behind a key", "reason": "A reviewer can walk the full flow, and no request leaves the server", "rejected": "Live-only product" },
+      { "id": "D3", "decision": "Compute the overall score on the server and allow negative deltas", "reason": "A revision is allowed to be worse; the interface says so instead of rewarding length", "rejected": "Always show an improvement" },
+      { "id": "D4", "decision": "Append a version instead of overwriting", "reason": "Restoring an old prompt never destroys the record that came after it", "rejected": "Save-over history" },
+      { "id": "D5", "decision": "Give the coding-agent profile explicit limits", "reason": "The prompt forbids commit, push, deploy and destructive commands unless the user asks", "rejected": "One generic assistant profile" },
+      { "id": "D6", "decision": "Scope a user-supplied key to a single request", "reason": "It travels only to the app's own AI routes, is redacted from errors and never replaces the server configuration", "rejected": "Store the key server-side per user" }
+    ]
+  },
+
+  "verify": {
+    "summary": "Verification here is a test suite plus a labelling rule: every claim in the interface has an owner, and anything the tool cannot check is marked as a limitation instead of being smoothed over. The numbers below are quoted from the repository's README and docs; I did not re-run the suite on this machine to produce this page.",
+    "metrics": [
+      { "label": "Automated tests", "value": "293", "detail": "Vitest: config and domain integrity, discovery, draft composition, scoring, comparison, validation, routing, key handling, theming", "evidence": "verified" },
+      { "label": "Typecheck and lint", "value": "In npm run check", "detail": "TypeScript strict and ESLint run before the test suite", "evidence": "verified" },
+      { "label": "Accessibility scan", "value": "0 axe violations", "detail": "Seven routes in both themes, re-confirmed after the guided builder landed", "evidence": "verified" },
+      { "label": "Contrast", "value": "Tested, not eyeballed", "detail": "Both palettes must clear WCAG AA: 7:1 for body text, 4.5:1 for metadata and status pairs", "evidence": "verified" },
+      { "label": "Lighthouse", "value": "100", "detail": "Accessibility and best practices on the audited routes, including the populated comparison view", "evidence": "verified" },
+      { "label": "Guided flow QA", "value": "End to end", "detail": "Demo Mode: sample fill, interview, labelled brief, tuning, analyzer handoff, 390 px mobile pass", "evidence": "verified" },
+      { "label": "Business outcome", "value": "Not measured", "detail": "No deployment, no baseline, no user study; no claim that a prompt improves model output", "evidence": "none" }
+    ],
+    "commands": "npm run check                    → typecheck + lint + 293 tests\nnode scripts/qa-guided-flow.mjs  → Demo Mode end to end, 390 px pass\nnode scripts/qa-guided-live.mjs  → Live Mode discovery/generation + fallback labels",
+    "commandsNote": "Quoted from the repository README. The suite runs against the app's own configuration and a local browser; no external service is required for the Demo Mode pass.",
+    "gaps": [
+      "Scores vary between runs and models; a score is a diagnostic, not a constant.",
+      "Demo Mode is deterministic and pattern-driven; its interview is a seeded question bank, not a live semantic model.",
+      "The tool records assumptions but cannot verify that an assumption is true for your project.",
+      "PromptScope does not run your code, tests, migrations or deployments.",
+      "Live calls can take 30 to 90 seconds and can fail; availability depends on the provider, quota and model.",
+      "History and comparisons live in one browser profile; there is no cloud sync.",
+      "Prompt text sent to the analyzer is capped at 40,000 characters."
+    ]
+  },
+
+  "reflect": {
+    "demonstrates": "That I can define a product by its constraints, design a pipeline where every number has an owner, and verify claims about an AI feature without claiming the model is right.",
+    "limits": [
+      "No user study: the interview and the rubric were designed, not validated with prompt writers.",
+      "No public deployment and no measured effect on prompt quality or model output.",
+      "It is a portfolio build, not client work, and it does not replace an analyst or a writer."
+    ],
+    "next": [
+      "Richer version diffing, per-section regeneration and saved brief templates (roadmap 2.1).",
+      "Custom rubrics and organisation-level prompt standards (roadmap 2.2).",
+      "Accounts, cloud history, provider comparison and exportable reports (roadmap 3.0)."
+    ]
+  }
+}

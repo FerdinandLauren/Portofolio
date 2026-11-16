@@ -11,9 +11,10 @@ client engagements.
 
 ## What this site contains
 
-- One featured build and one in-depth case study.
+- Two in-depth case studies.
 - PromptScope: a guided prompt-engineering studio. Next.js 16 and TypeScript, 293 Vitest tests,
-  Demo Mode that runs without an API key. Featured on the home page; no claim of measured model
+  Demo Mode that runs without an API key, 0 axe violations across seven routes in both themes.
+  Featured on the home page and documented at /work/prompt-scope. No claim of measured model
   improvement.
 - GYM-QR: a self-initiated gym attendance and locker management concept. It is documented as a
   concept, not client work. Includes a 1,166-line PRD, two state machines, 15 acceptance scenarios,
@@ -35,6 +36,8 @@ client engagements.
 - /: a scroll-driven desk narrative. Six scenes (about, projects, how I think, Decision Lab, AI
   workbench, contact) sit over one persistent 3D desk; all text and links remain in the HTML.
 - /work/gym-qr: the GYM-QR case study as a document: observe, analyse, define, verify, reflect
+- /work/prompt-scope: the PromptScope case study as a document: problem, constraints, design,
+  verification, reflection
 
 ## Contact
 

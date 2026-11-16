@@ -1,0 +1,316 @@
+---
+const { project, heading = 'h2' } = Astro.props;
+const Heading = heading;
+const p = project;
+const base = import.meta.env.BASE_URL;
+const root = base.endsWith('/') ? base : `${base}/`;
+const stages = [
+  { n: '01', name: 'Problem', note: 'The gap and four failure modes' },
+  { n: '02', name: 'Constraints', note: 'Rules the build had to keep' },
+  { n: '03', name: 'Design', note: 'Pipeline, rubric, decisions' },
+  { n: '04', name: 'Verify', note: 'Tests, scans, limits' },
+  { n: '05', name: 'Reflect', note: 'What it shows and does not' },
+];
+---
+
+<article class="cf">
+  <header class="cf-head">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={root}>Workbench</a>
+        <span aria-hidden="true">/</span>
+        <span>Case file {p.caseNo}</span>
+      </nav>
+
+      <div class="cf-head__grid">
+        <div class="cf-head__main">
+          <p class="label">Case file {p.caseNo} · {p.typeLabel}</p>
+          <Heading class="cf-title">{p.title}</Heading>
+          <p class="cf-sub">{p.subtitle}</p>
+          <p class="cf-thesis">{p.thesis}</p>
+        </div>
+
+        <dl class="cf-facts">
+          <div><dt>Role</dt><dd>{p.role}</dd></div>
+          <div><dt>Period</dt><dd>{p.period}</dd></div>
+          <div><dt>Status</dt><dd>{p.status}</dd></div>
+          <div><dt>Stack</dt><dd>{p.stack.join(' · ')}</dd></div>
+          <div>
+            <dt>Repository</dt>
+            <dd>
+              <a href={p.repository} target="_blank" rel="noopener noreferrer">
+                {p.repository.replace('https://', '')} <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="cf-boundary">
+        <span class="label">Scope boundary</span>
+        {p.boundary}
+      </p>
+
+      <div class="cf-head__foot">
+        <p>
+          One build followed from a stated problem to a set of constraints, a designed pipeline and a
+          verification suite. It is the clearest evidence I have that an AI feature can be described
+          and checked without pretending the model is right.
+        </p>
+        <a class="cf-head__link" href={root}>← Back to the workbench</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell cf-body">
+    <aside class="cf-nav" aria-label="Contents of the case file">
+      <p class="label">Contents</p>
+      <ol>
+        {stages.map((s) => (
+          <li>
+            <a href={`#stage-${s.name.toLowerCase()}`}>
+              <span class="mono">{s.n}</span>
+              <span class="cf-nav__name">{s.name}</span>
+              <span class="cf-nav__note">{s.note}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="cf-nav__meta mono">5 stages · 8 dimensions · 293 tests</p>
+    </aside>
+
+    <div class="cf-main">
+      <!-- 01 PROBLEM -->
+      <section class="cf-stage" id="stage-problem">
+        <header class="cf-stage__head">
+          <span class="cf-stage__n">01</span>
+          <div>
+            <p class="label">Stage 01</p>
+            <h2>Problem</h2>
+          </div>
+        </header>
+
+        <div class="cf-stage__body">
+          <h3>The gap this build starts from</h3>
+          <p>{p.problem.context}</p>
+
+          <h3>Four failure modes, and what each one costs</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>What existing prompt tools leave the writer unable to answer</caption>
+              <thead>
+                <tr><th scope="col">ID</th><th scope="col">Failure</th><th scope="col">Consequence</th></tr>
+              </thead>
+              <tbody>
+                {p.problem.failures.map((f) => (
+                  <tr>
+                    <td class="num">{f.id}</td>
+                    <td>{f.symptom}</td>
+                    <td>{f.consequence}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>The question I set</h3>
+          <p>{p.problem.question}</p>
+        </div>
+      </section>
+
+      <!-- 02 CONSTRAINTS -->
+      <section class="cf-stage" id="stage-constraints">
+        <header class="cf-stage__head">
+          <span class="cf-stage__n">02</span>
+          <div>
+            <p class="label">Stage 02</p>
+            <h2>Constraints</h2>
+          </div>
+        </header>
+
+        <div class="cf-stage__body">
+          <h3>Six rules the build had to keep</h3>
+          <p>
+            These are not features. They are the conditions that decide what the product is allowed
+            to do, and each one is visible in the interface rather than hidden in a settings page.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption>Product constraints, carried into the architecture</caption>
+              <thead>
+                <tr><th scope="col">ID</th><th scope="col">Rule</th><th scope="col">What it forces</th></tr>
+              </thead>
+              <tbody>
+                {p.constraints.map((c) => (
+                  <tr>
+                    <td class="num">{c.id}</td>
+                    <td><strong>{c.name}</strong></td>
+                    <td>{c.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 DESIGN -->
+      <section class="cf-stage" id="stage-design">
+        <header class="cf-stage__head">
+          <span class="cf-stage__n">03</span>
+          <div>
+            <p class="label">Stage 03</p>
+            <h2>Design</h2>
+          </div>
+        </header>
+
+        <div class="cf-stage__body">
+          <h3>The pipeline</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Guided flow: one path from a sentence to a measured prompt</caption>
+              <thead>
+                <tr><th scope="col">Step</th><th scope="col">Stage</th><th scope="col">What the user gets</th></tr>
+              </thead>
+              <tbody>
+                {p.design.pipeline.map((s) => (
+                  <tr>
+                    <td class="num">{s.n}</td>
+                    <td><strong>{s.name}</strong></td>
+                    <td>{s.what}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>What the analyzer measures</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Eight axis keys, fixed; the labels and guidance adapt to the category</caption>
+              <thead>
+                <tr><th scope="col">Dimension</th><th scope="col">What it evaluates</th></tr>
+              </thead>
+              <tbody>
+                {p.design.dimensions.map((d) => (
+                  <tr><td><strong>{d.name}</strong></td><td>{d.what}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Taxonomy, kept in one file</h3>
+          <dl class="cf-facts">
+            {p.design.taxonomy.map((t) => (
+              <div><dt>{t.label}</dt><dd>{t.value}</dd></div>
+            ))}
+          </dl>
+
+          <h3>Decisions, with the alternative I rejected</h3>
+          <div class="table-wrap">
+            <table>
+              <caption>Each decision protects a claim the interface is allowed to make</caption>
+              <thead>
+                <tr><th scope="col">ID</th><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Rejected</th></tr>
+              </thead>
+              <tbody>
+                {p.design.decisions.map((d) => (
+                  <tr>
+                    <td class="num">{d.id}</td>
+                    <td>{d.decision}</td>
+                    <td>{d.reason}</td>
+                    <td class="cell-muted">{d.rejected}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 VERIFY -->
+      <section class="cf-stage" id="stage-verify">
+        <header class="cf-stage__head">
+          <span class="cf-stage__n">04</span>
+          <div>
+            <p class="label">Stage 04</p>
+            <h2>Verify</h2>
+          </div>
+        </header>
+
+        <div class="cf-stage__body">
+          <p>{p.verify.summary}</p>
+
+          <div class="metrics">
+            {p.verify.metrics.map((m) => (
+              <div class="metric">
+                <span class="metric__label">{m.label}</span>
+                <span class="metric__value">{m.value}</span>
+                <span class="metric__detail">{m.detail}</span>
+                <span class={`badge badge--${m.evidence === 'verified' ? 'verified' : 'none'}`}>
+                  {m.evidence === 'verified' ? 'checked in repo' : 'not measured'}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <details class="artifact" open>
+            <summary>
+              <span class="artifact__id">npm run check</span>
+              <span>What a reader can reproduce</span>
+              <span class="badge badge--documented">documented</span>
+            </summary>
+            <div class="artifact__body">
+              <pre class="codeblock"><code>{p.verify.commands}</code></pre>
+              <p class="fine">{p.verify.commandsNote}</p>
+            </div>
+          </details>
+
+          <details class="artifact">
+            <summary>
+              <span class="artifact__id">§ Limits</span>
+              <span>What this verification does not cover</span>
+            </summary>
+            <div class="artifact__body">
+              <ul class="notes">
+                {p.verify.gaps.map((g) => <li><span>{g}</span></li>)}
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 05 REFLECT -->
+      <section class="cf-stage" id="stage-reflect">
+        <header class="cf-stage__head">
+          <span class="cf-stage__n">05</span>
+          <div>
+            <p class="label">Stage 05</p>
+            <h2>Reflect</h2>
+          </div>
+        </header>
+
+        <div class="cf-stage__body">
+          <h3>What this project shows</h3>
+          <p>{p.reflect.demonstrates}</p>
+
+          <h3>What it does not show, yet</h3>
+          <ul class="notes">
+            {p.reflect.limits.map((l) => <li><span>{l}</span></li>)}
+          </ul>
+
+          <h3>What I would do next</h3>
+          <ol class="nextsteps">
+            {p.reflect.next.map((n) => <li>{n}</li>)}
+          </ol>
+
+          <a class="cf-thread" href={p.repository} target="_blank" rel="noopener noreferrer">
+            <span class="label">Continue</span>
+            <span>Read the code and the test suite behind these claims</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>

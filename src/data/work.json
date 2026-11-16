@@ -6,8 +6,8 @@
     "context": "A guided studio that turns a rough idea into a structured prompt for an AI agent, then scores the result on eight dimensions so a revision can be compared with the version before it. Runs in Demo Mode without an API key.",
     "meta": ["Independent build", "Next.js · TypeScript", "2026"],
     "type": "Independent build",
-    "href": "https://github.com/FerdinandLauren/Prompt-Scope",
-    "cta": "Open the repository",
+    "href": "/work/prompt-scope",
+    "cta": "Read the case study",
     "facts": [
       ["Built", "Guided discovery, prompt generation, eight-dimension analyzer, improver and version comparison"],
       ["Stack", "Next.js 16 · React 19 · TypeScript (strict)"],
