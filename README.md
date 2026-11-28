@@ -27,7 +27,7 @@ src/
   data/projects/prompt-scope.json # the PromptScope case study (problem, constraints, design, verification)
   data/projects/supporting.json  # the "also in the drawer" list, one entry per project
   data/work.json                 # curated index: featured entry + four selected projects
-  lib/decision-lab.mjs           # decision rules used by the Lab, plus the 4 scenarios
+  lib/promptscope-lab.mjs        # decision rules used by the Lab, plus the 4 PromptScope scenarios
   components/Approach.astro      # selectable observe → define → design → verify panels
   components/CaseFileTeaser.astro# the featured case file band on the home page
   components/CaseStudy.astro     # the GYM-QR document at /work/<slug>/
@@ -39,7 +39,7 @@ src/
   pages/work/[slug].astro        # /work/<slug> for every project JSON except supporting.json
   styles/global.css              # tokens, chrome, case-study document, Decision Lab
   styles/opening.css             # home-page sections
-tests/decision-lab.test.mjs      # asserts the Lab's rules against the GYM-QR UAT plan
+tests/decision-lab.test.mjs      # asserts the Lab's rules against the PromptScope behaviour
 public/fonts/                    # self-hosted Schibsted Grotesk, Instrument Serif, Red Hat Mono
 ```
 
@@ -62,10 +62,11 @@ It gets a `/work/<slug>` page automatically. Adding a coursework item: one entry
 
 ## Decision Lab
 
-`src/lib/decision-lab.mjs` re-implements four documented GYM-QR rules: an active scan, an expired
-membership, a geofence violation, and two cashiers claiming one locker. The Lab applies those
-rules in the browser and labels each case as verified in code + test. It does not run the Laravel
-application and says so on the page. Without JavaScript, all four cases remain readable and the
+`src/lib/promptscope-lab.mjs` re-implements four documented PromptScope rules: Demo Mode when no
+provider key is usable, provider fallback and labelled local drafts, unknown interview answers
+recorded as assumptions, and the server-computed overall score. The Lab applies those rules in the
+browser and labels each case as verified in code + test. It does not run the Next.js application or
+call a provider, and says so on the page. Without JavaScript, all four cases remain readable and the
 scenario buttons are hidden.
 
 ## Deploy (GitHub Pages)
@@ -88,7 +89,8 @@ If the repository is named `<user>.github.io`, build without `BASE_PATH` (base s
   client work, and no business result is claimed.
 - Every number on the page is reproducible from the GYM-QR repository: 1,166-line PRD, 15 acceptance
   scenarios, 130 passing tests with 849 assertions, Pint clean, one PHPStan level-6 error.
-- The Decision Lab re-implements the documented rules; it does not run the Laravel application.
+- The Decision Lab re-implements the documented rules; it does not run the application or call a
+  provider.
 - AI is presented as a reviewed drafting tool. No time saving, prompt history or line ratio is
   claimed.
 - Nothing is invented to fill a gap. Missing information is marked in the data files, not faked.
@@ -135,7 +137,7 @@ phone 3D experience (its links live in the Contact window and the Explore sheet)
 ## Verification performed (29 Oct 2026; re-checked 12 Nov 2026)
 
 - `npm run build`: 3 pages built (`/`, `/work/gym-qr/`, `/work/prompt-scope/`), no errors.
-- `npm test`: 11 tests pass (rules checked against `docs/UAT.md` of GYM-QR).
+- `npm test`: 14 tests pass (Lab rules checked against PromptScope's documented behaviour).
 - Rendered at 1440, 1280, 1024, 768, 390 and 360 px in Chromium: `scrollWidth === viewport` at
   every width on all three routes, no horizontal overflow.
 - Every same-page and cross-page anchor on all three routes resolves; no console messages or uncaught

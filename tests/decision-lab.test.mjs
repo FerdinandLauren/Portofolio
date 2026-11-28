@@ -1,83 +1,113 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decideScan, assignLocker, returnLocker, runScenario, SETTINGS } from '../src/lib/decision-lab.mjs';
+import {
+  resolveMode,
+  handleProviderFailure,
+  recordAnswer,
+  scorePrompt,
+  compareScores,
+  runScenario,
+  SCENARIOS,
+  DEMO_LABEL,
+} from '../src/lib/promptscope-lab.mjs';
 
-// These assertions mirror docs/UAT.md in the GYM-QR repository. If the rules in the lab
-// ever drift from the UAT plan, this test fails.
+// These assertions mirror the behaviour documented and tested in the PromptScope repository.
+// If the rules in the lab ever drift from that behaviour, this test fails.
 
-test('AT-01 active member inside the geofence opens one session', () => {
-  const r = decideScan({ membership: 'active', distanceM: 4, accuracyM: 12, session: 'none' });
-  assert.equal(r.status, 200);
-  assert.equal(r.session, 'open');
-  assert.equal(r.locker, 'none');
+test('no usable provider key falls back to Demo Mode and transmits nothing', () => {
+  const r = resolveMode({ hasUsableKey: false });
+  assert.equal(r.mode, 'demo');
+  assert.equal(r.requestLeaves, false);
+  assert.equal(r.sourceLabel, DEMO_LABEL);
 });
 
-test('AT-06 second scan while a session is open is rejected', () => {
-  const r = decideScan({ membership: 'active', distanceM: 4, accuracyM: 12, session: 'open' });
-  assert.equal(r.status, 409);
-  assert.equal(r.code, 'SESSION_ACTIVE');
+test('a usable provider key selects Live AI Mode', () => {
+  const r = resolveMode({ hasUsableKey: true });
+  assert.equal(r.mode, 'live');
+  assert.equal(r.requestLeaves, true);
+  assert.equal(r.sourceLabel, null);
 });
 
-test('AT-03 scan from 500 m is outside radius + accuracy', () => {
-  const r = decideScan({ membership: 'active', distanceM: 500, accuracyM: 15, session: 'none' });
-  assert.equal(r.status, 403);
-  assert.equal(r.code, 'GEO_OUT_OF_RANGE');
+test('a retryable error switches provider when a fallback exists', () => {
+  const r = handleProviderFailure({ errorCode: 'rate_limit', fallbackAvailable: true });
+  assert.equal(r.action, 'fallback');
+  assert.equal(r.retried, true);
 });
 
-test('AT-04 accuracy above the configured maximum asks for manual check-in', () => {
-  const r = decideScan({ membership: 'active', distanceM: 5, accuracyM: 300, session: 'none' });
-  assert.equal(r.status, 422);
-  assert.equal(r.code, 'GPS_ACCURACY_LOW');
+test('a retryable error with no provider left produces a labelled local draft', () => {
+  const r = handleProviderFailure({ errorCode: 'timeout', fallbackAvailable: false });
+  assert.equal(r.action, 'draft');
+  assert.match(r.label, /Local draft/);
+  assert.match(r.label, /not an AI response/);
 });
 
-test('AT-10 expired member is rejected by the server', () => {
-  const r = decideScan({ membership: 'expired', distanceM: 3, accuracyM: 10, session: 'none' });
-  assert.equal(r.status, 403);
-  assert.equal(r.code, 'MEMBERSHIP_EXPIRED');
-  assert.equal(r.session, 'none');
+test('a rejected key is reported, not retried', () => {
+  const r = handleProviderFailure({ errorCode: 'invalid_api_key', fallbackAvailable: true });
+  assert.equal(r.action, 'report');
+  assert.equal(r.retried, false);
 });
 
-test('AT-05 unknown QR payload is rejected before anything else', () => {
-  const r = decideScan({ membership: 'active', distanceM: 1, accuracyM: 5, session: 'none', qrValid: false });
-  assert.equal(r.status, 400);
-  assert.equal(r.code, 'INVALID_QR');
+test('a quota problem is not treated as a retryable rate limit', () => {
+  const r = handleProviderFailure({ errorCode: 'quota_exceeded', fallbackAvailable: true });
+  assert.equal(r.action, 'report');
+  assert.equal(r.retried, false);
 });
 
-test('rescan inside the guard window returns 429', () => {
-  const r = decideScan({ membership: 'active', distanceM: 4, accuracyM: 12, session: 'closed', closedSecondsAgo: 60 });
-  assert.equal(r.status, 429);
-  assert.equal(r.code, 'RESCAN_GUARD');
+test('an unknown answer is recorded as an assumption, never a confirmed requirement', () => {
+  const r = recordAnswer({ status: 'unknown' });
+  assert.equal(r.classification, 'assumption');
+  assert.equal(r.confirmed, false);
+  assert.equal(r.open, false);
 });
 
-test('rescan after the guard window is allowed', () => {
-  const r = decideScan({ membership: 'active', distanceM: 4, accuracyM: 12, session: 'closed', closedSecondsAgo: SETTINGS.rescanGuardSeconds + 1 });
-  assert.equal(r.status, 200);
+test('a skipped answer stays open and out of confirmed requirements', () => {
+  const r = recordAnswer({ status: 'skipped' });
+  assert.equal(r.classification, 'open');
+  assert.equal(r.confirmed, false);
+  assert.equal(r.open, true);
 });
 
-test('AT-08 two cashiers, one locker: second request gets LOCKER_TAKEN', () => {
-  const frames = runScenario('locker');
-  const [first, second] = frames[0].requests;
-  assert.equal(first.status, 200);
-  assert.equal(second.status, 409);
-  assert.equal(second.code, 'LOCKER_TAKEN');
-  assert.equal(frames[0].state.owner, 'Cashier A');
+test('text supplied by the writer becomes confirmed input', () => {
+  const r = recordAnswer({ status: 'answered', answer: 'Every request needs manager approval.' });
+  assert.equal(r.classification, 'input');
+  assert.equal(r.confirmed, true);
 });
 
-test('AT-09 returning the key frees the locker', () => {
-  const lockers = { '05': 'available' };
-  assignLocker({ lockers, lockerId: '05', staff: 'Cashier A' });
-  assert.equal(lockers['05'], 'occupied');
-  const back = returnLocker({ lockers, lockerId: '05' });
-  assert.equal(back.status, 200);
-  assert.equal(lockers['05'], 'available');
+test('the overall score is the rounded mean of the eight dimensions', () => {
+  const r = scorePrompt({ dimensions: [45, 60, 55, 40, 50, 35, 75, 50] });
+  assert.equal(r.overall, 51);
+  assert.equal(r.band, 'developing');
 });
 
-test('every scenario in the lab runs and produces at least one frame', () => {
-  for (const id of ['active', 'expired', 'distance', 'locker']) {
+test('the model-reported total is ignored rather than trusted', () => {
+  const r = scorePrompt({ dimensions: [50, 50, 50, 50, 50, 50, 50, 50], modelReportedTotal: 99 });
+  assert.equal(r.overall, 50);
+  assert.equal(r.modelTotalIgnored, true);
+});
+
+test('out-of-range dimension scores are rejected, not clamped', () => {
+  assert.throws(() => scorePrompt({ dimensions: [101, 0, 0, 0, 0, 0, 0, 0] }), /0 and 100/);
+  assert.throws(() => scorePrompt({ dimensions: [1, 2, 3] }), /eight/);
+});
+
+test('a revision can score lower, and the delta says so', () => {
+  const r = compareScores({ original: 68, improved: 60 });
+  assert.equal(r.delta, -8);
+  assert.equal(r.direction, 'declined');
+});
+
+test('every scenario in the lab runs and produces complete frames', () => {
+  for (const { id } of SCENARIOS) {
     const frames = runScenario(id);
     assert.ok(frames.length > 0, `${id} produced no frames`);
     for (const frame of frames) {
-      assert.ok(frame.requests.every((r) => Number.isInteger(r.status)));
+      assert.ok(frame.requests.length > 0, `${id} frame has no requests`);
+      for (const request of frame.requests) {
+        assert.ok(['ok', 'stop', 'warn'].includes(request.tone), `${id} has an unknown tone`);
+        assert.ok(request.verdict.length > 0, `${id} has an empty verdict`);
+        assert.ok(request.note.length > 0, `${id} has an empty note`);
+      }
+      assert.ok(frame.states.length > 0, `${id} frame has no state`);
     }
   }
 });

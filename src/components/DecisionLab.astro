@@ -1,8 +1,8 @@
 ---
-import { SCENARIOS, runScenario } from '../lib/decision-lab.mjs';
+import { SCENARIOS, runScenario } from '../lib/promptscope-lab.mjs';
 
 const scenarios = SCENARIOS.map((s) => ({ ...s, frames: runScenario(s.id) }));
-const repo = 'https://github.com/FerdinandLauren/GYM-QR/blob/main';
+const repo = 'https://github.com/FerdinandLauren/Prompt-Scope/blob/main';
 const total = String(scenarios.length).padStart(2, '0');
 ---
 
@@ -15,13 +15,13 @@ const total = String(scenarios.length).padStart(2, '0');
       </div>
       <div class="lab__intro">
         <p>
-          Four situations taken from the gym system. Each one shows the precondition, the rules that
+          Four situations taken from PromptScope. Each one shows the precondition, the rules that
           apply, the response the system gives, and the resulting state.
         </p>
         <p class="lab__disclaimer">
-          <span class="stamp stamp--ghost">Not a live backend</span>
-          The rules are re-implemented from the PRD and the Laravel services so you can walk them.
-          The repository is the source of truth.
+          <span class="stamp stamp--ghost">Not the live app</span>
+          The rules are re-implemented from the documented behaviour and the test suite so you can
+          walk them. The repository is the source of truth.
         </p>
       </div>
     </div>
@@ -102,20 +102,18 @@ const total = String(scenarios.length).padStart(2, '0');
 
                     <div class="step__requests">
                       {frame.requests.map((r) => (
-                        <div class:list={['req', r.status === 200 ? 'req--ok' : 'req--stop']}>
+                        <div class:list={['req', `req--${r.tone}`]}>
                           <span class="req__who">{r.who}</span>
-                          <span class="req__status">
-                            {r.status === 200 ? '200 OK' : `${r.status} ${r.code}`}
-                          </span>
+                          <span class="req__status">{r.verdict}</span>
                           <p class="req__note">{r.note}</p>
                         </div>
                       ))}
                     </div>
 
                     <div class="step__state">
-                      <span class="statechip">session <b>{frame.state.session}</b></span>
-                      <span class="statechip">locker <b>{frame.state.locker}</b></span>
-                      {frame.state.owner && <span class="statechip">key held by <b>{frame.state.owner}</b></span>}
+                      {frame.states.map((state) => (
+                        <span class="statechip">{state.label} <b>{state.value}</b></span>
+                      ))}
                     </div>
                   </li>
                 ))}
@@ -128,19 +126,16 @@ const total = String(scenarios.length).padStart(2, '0');
                 {s.frames[s.frames.length - 1].requests.map((r) => (
                   <li>
                     <b>{r.who}</b>
-                    <span class:list={['expect__out', r.status === 200 ? 'expect__out--ok' : 'expect__out--stop']}>
-                      {r.status === 200 ? 'accepted' : 'blocked'}
+                    <span class:list={['expect__out', `expect__out--${r.tone}`]}>
+                      {r.verdict}
                     </span>
-                    {r.code && <span class="mono expect__code">{r.code}</span>}
                   </li>
                 ))}
               </ul>
               <div class="step__state">
-                <span class="statechip">session <b>{s.frames[s.frames.length - 1].state.session}</b></span>
-                <span class="statechip">locker <b>{s.frames[s.frames.length - 1].state.locker}</b></span>
-                {s.frames[s.frames.length - 1].state.owner && (
-                  <span class="statechip">key held by <b>{s.frames[s.frames.length - 1].state.owner}</b></span>
-                )}
+                {s.frames[s.frames.length - 1].states.map((state) => (
+                  <span class="statechip">{state.label} <b>{state.value}</b></span>
+                ))}
               </div>
             </section>
 
@@ -154,10 +149,10 @@ const total = String(scenarios.length).padStart(2, '0');
             <section class="block block--evidence">
               <h4>Verification evidence</h4>
               <div class="panel__foot">
-                <span class="panel__ref"><span class="label">Requirement</span> {s.requirement}</span>
-                <span class="panel__ref"><span class="label">Acceptance</span> {s.uat}</span>
+                <span class="panel__ref"><span class="label">Rule</span> {s.requirement}</span>
+                <span class="panel__ref"><span class="label">Checked by</span> {s.checkedBy}</span>
                 <a class="panel__ref panel__ref--link" href={`${repo}/${s.test}`} target="_blank" rel="noopener noreferrer">
-                  <span class="label">Test</span> {s.test.replace('tests/Feature/', '')} <span aria-hidden="true">↗</span>
+                  <span class="label">Test</span> {s.test.split('/').pop()} <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </section>
@@ -168,10 +163,10 @@ const total = String(scenarios.length).padStart(2, '0');
 
     <p class="lab__note">
       <b>How to read the labels.</b> <b class="is-lime">Verified</b> means the rule exists in the
-      Laravel service and the error code appears in an automated test. <b>Documented only</b> means
-      the PRD or the UAT plan describes it and nothing in the repository confirms the behaviour yet.
-      The lab applies those rules in the browser; it does not run the application and does not claim
-      a real request was made.
+      PromptScope repository and an automated test covers the same behaviour. <b>Documented only</b>
+      means the README or a design document describes it and no test confirms it yet. The lab applies
+      those rules in the browser; it does not run the application and does not claim a provider was
+      called.
     </p>
   </div>
 </section>

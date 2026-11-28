@@ -25,7 +25,7 @@ client engagements.
   with versioned sequential approvals, per-stage SLA and an append-only audit trail. 103 tests.
 - BI & Decision Support Dashboard: Next.js, Prisma and SQLite analytics for a fictional B2B
   distributor, with every figure computed from the dataset. 87 unit tests and 19 browser/API tests.
-- The Decision Lab: four documented decision cases from the GYM-QR system, with the initial conditions,
+- The Decision Lab: four documented decision cases from PromptScope, with the initial conditions,
   the rules, the decision trace, the expected result, edge cases, and the evidence level for each.
 - The AI Workbench: AI positioned as a drafting tool inside a reviewed workflow. It claims no
   time saving, no productivity metric, and no specific requirement written by a model.

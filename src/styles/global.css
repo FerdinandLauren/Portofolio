@@ -574,6 +574,8 @@ td strong { color: var(--ink); font-weight: 500; }
 }
 .req--ok .req__status { border-color: var(--lime); color: var(--lime); }
 .req--stop .req__status { border-color: var(--amber-2); color: var(--amber-2); }
+.req--warn .req__status { border-color: var(--amber-2); border-style: dashed; color: var(--amber-2); white-space: normal; }
+.req--stop .req__status { white-space: normal; }
 .req__note { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--on-board-3); }
 .step__state { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
 .statechip {
@@ -622,6 +624,7 @@ td strong { color: var(--ink); font-weight: 500; }
 }
 .expect__out--ok { color: var(--lime); border-color: var(--lime); }
 .expect__out--stop { color: var(--amber-2); border-color: var(--amber-2); }
+.expect__out--warn { color: var(--amber-2); border-color: var(--amber-2); border-style: dashed; }
 .expect__code { font-size: 0.64rem; color: var(--amber-2); }
 .block--expect, .block--evidence { border-top: 1px solid var(--line-board); padding-top: 1.1rem; }
 .block--evidence .panel__foot { border-top: 0; margin-top: 0.4rem; padding-top: 0; }
