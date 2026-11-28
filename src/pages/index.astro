@@ -296,32 +296,32 @@ const scenes = [
           </ol>
 
           <div class="ai-example">
-            <p class="label">Illustrative example: purchase request approval</p>
+            <p class="label">Illustrative example: expired membership at the front desk</p>
             <div class="ai-example__row">
               <p class="ai-example__k">Raw note</p>
-              <p>“Staff can submit purchase requests, but the manager needs to approve them before procurement creates an order.”</p>
+              <p>“At the front desk, expired members are sometimes let in at peak hours because the cashier only checks the card by eye.”</p>
             </div>
             <div class="ai-example__row">
               <p class="ai-example__k">AI-assisted draft</p>
               <ul>
-                <li>Actor: department staff</li>
-                <li>Action: submit purchase request</li>
-                <li>Approval authority: department manager</li>
-                <li>Next activity: procurement creates purchase order</li>
-                <li>Candidate rule: an order cannot be created from an unapproved request</li>
+                <li>Actor: cashier / front desk</li>
+                <li>Action: scan the member QR</li>
+                <li>Check: membership effective_status on the server</li>
+                <li>Next activity: reject the scan and offer renewal</li>
+                <li>Candidate rule: an expired membership cannot open an attendance session</li>
               </ul>
             </div>
             <div class="ai-example__row">
               <p class="ai-example__k">Human review</p>
               <ul>
-                <li>Is the manager always the approver, or only below an amount limit?</li>
-                <li>What happens when the request is rejected?</li>
-                <li>Is partial approval or delegation supported?</li>
+                <li>Is there a grace period, and who is allowed to approve it?</li>
+                <li>How should a day pass be treated on its second day?</li>
+                <li>What happens when the member is already inside with an open session?</li>
               </ul>
             </div>
             <div class="ai-example__row">
               <p class="ai-example__k">Verified output</p>
-              <p>BR-004 and FR-006, checked by AC-005 and AC-006. The rule is labelled as scenario-specific, not as a universal ERP rule.</p>
+              <p>D2 and FR-MEM-05, checked by AT-10 and AT-12. The rule is written for one gym’s front desk, not as a universal membership policy.</p>
             </div>
           </div>
 
