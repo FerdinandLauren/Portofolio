@@ -12,5 +12,8 @@
   "dependencies": {
     "astro": "^5.13.0",
     "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }

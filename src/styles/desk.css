@@ -629,7 +629,7 @@ html.js .desk.is-ready .scene .dpanel {
   padding-bottom: 2rem;
 }
 .colophon__name { font-family: var(--display); font-size: 1.8rem; line-height: 1.1; margin: 0.35rem 0 0.3rem; }
-.colophon__meta { margin: 0; font-size: 0.78rem; color: rgba(232, 229, 219, 0.5); }
+.colophon__meta { margin: 0; font-size: 0.78rem; color: rgba(232, 229, 219, 0.62); }
 .colophon__nav { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
 .colophon__nav a,
 .colophon__contact a {
@@ -652,8 +652,8 @@ html.js .desk.is-ready .scene .dpanel {
   padding-top: 1.1rem;
   border-top: 1px solid rgba(232, 229, 219, 0.12);
 }
-.colophon__bottom .mono { font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(232, 229, 219, 0.38); }
-.colophon .label { color: rgba(232, 229, 219, 0.42); }
+.colophon__bottom .mono { font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(232, 229, 219, 0.58); }
+.colophon .label { color: rgba(232, 229, 219, 0.62); }
 
 /* ============================================================
    fallback / no-js

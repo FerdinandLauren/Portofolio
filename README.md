@@ -40,6 +40,7 @@ src/
   styles/global.css              # tokens, chrome, case-study document, Decision Lab
   styles/opening.css             # home-page sections
 tests/decision-lab.test.mjs      # asserts the Lab's rules against the PromptScope behaviour
+tests/lab-navigation.test.mjs    # deep link, keyboard, announcements and browser Back
 public/fonts/                    # self-hosted Schibsted Grotesk, Instrument Serif, Red Hat Mono
 ```
 
@@ -137,7 +138,7 @@ phone 3D experience (its links live in the Contact window and the Explore sheet)
 ## Verification performed (29 Oct 2026; re-checked 12 Nov 2026)
 
 - `npm run build`: 3 pages built (`/`, `/work/gym-qr/`, `/work/prompt-scope/`), no errors.
-- `npm test`: 14 tests pass (Lab rules checked against PromptScope's documented behaviour).
+- `npm test`: 15 tests pass (Lab rules, deep link and keyboard states).
 - Rendered at 1440, 1280, 1024, 768, 390 and 360 px in Chromium: `scrollWidth === viewport` at
   every width on all three routes, no horizontal overflow.
 - Every same-page and cross-page anchor on all three routes resolves; no console messages or uncaught

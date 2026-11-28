@@ -55,7 +55,7 @@ const scenes = [
 
     <!-- fixed chrome -->
     <header class="hud">
-      <a class="hud__brand" href="#scene-desk" aria-label={`${site.name}, back to the desk`}>
+      <a class="hud__brand" href="#scene-desk">
         <span class="hud__mark" aria-hidden="true">FL</span>
         <span class="hud__id">
           <span class="hud__name">{site.name}</span>
@@ -110,14 +110,16 @@ const scenes = [
           ))}
         </ol>
         <div class="idx__foot">
-          <button class="idx__switch mono" type="button" data-xp-open>Change experience</button>
+          <button class="idx__switch mono" type="button" data-xp-open aria-haspopup="dialog" aria-controls="xps">Change experience</button>
           <a class="idx__mail" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
           <p class="idx__note mono">Scroll is the story. The index is a shortcut.</p>
         </div>
       </div>
     </dialog>
 
-    <button class="xpchip" type="button" data-xp-open>Change experience</button>
+    <p class="sr-only" data-experience-status role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <button class="xpchip" type="button" data-xp-open aria-haspopup="dialog" aria-controls="xps">Change experience</button>
 
     <p class="tapnote" data-tapnote aria-hidden="true"></p>
     <span class="tapring" data-tapring aria-hidden="true"></span>
@@ -389,7 +391,7 @@ const scenes = [
         </div>
       </div>
       <div class="colophon__bottom">
-        <span class="mono">© 2026 {site.name}</span>
+        <span class="mono">© {new Date().getFullYear()} {site.name}</span>
         <span class="mono">Static Astro build · content held in JSON · no analytics</span>
       </div>
     </footer>
@@ -552,7 +554,7 @@ const scenes = [
       if (!xps) return;
       if (idx?.open) idx.close();
       const closeBtn = xps.querySelector<HTMLElement>('[data-xp-close]');
-      if (closeBtn) closeBtn.hidden = !expMode;
+      if (closeBtn) closeBtn.hidden = false;
       xps.dataset.current = expMode || '';
       if (!xps.open) xps.showModal();
       document.documentElement.classList.add('is-xps');
@@ -579,6 +581,7 @@ const scenes = [
       root.classList.remove('is-ready');
     }
     function applyMode(m: ExpMode, opts: { keepScroll?: boolean } = {}) {
+      const wasSelectorOpen = Boolean(xps?.open);
       expMode = m;
       writeStoredMode(m);
       // A mode switch always lands on a settled controller: no half-finished
@@ -609,6 +612,10 @@ const scenes = [
         schedule();
       }
       syncDeskPause();
+      if (wasSelectorOpen) {
+        const status = document.querySelector<HTMLElement>('[data-experience-status]');
+        if (status) status.textContent = `${m === 'classic' ? 'Classic portfolio' : 'Interactive 3D'} selected.`;
+      }
     }
     function initExperience() {
       if (narrowQuery.matches) {
@@ -1120,8 +1127,11 @@ const scenes = [
     }
     xps?.querySelector('[data-xp-close]')?.addEventListener('click', () => {
       if (expMode) hideSelector();
+      else applyMode('classic');
     });
-    xps?.addEventListener('cancel', (e) => { if (!expMode) e.preventDefault(); });
+    xps?.addEventListener('cancel', () => {
+      if (!expMode) applyMode('classic');
+    });
     xps?.addEventListener('close', () => {
       document.documentElement.classList.remove('is-xps');
       syncDeskPause();
@@ -1215,6 +1225,7 @@ const scenes = [
     addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
       const active = document.activeElement as HTMLElement | null;
+      if (xps?.open || idx?.open) return;
       active?.blur();
       // The keyboard way back to the workspace, as long as no dialog sits above
       // the page and a section is actually open.

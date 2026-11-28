@@ -68,7 +68,7 @@ const hashBase = onHome ? '' : base;
     {!desk && (
       <header class="masthead">
         <div class="shell masthead__inner">
-          <a class="brand" href={base} aria-label={`${site.name}, home`}>
+          <a class="brand" href={base}>
             <span class="brand__mark" aria-hidden="true">FL</span>
             <span class="brand__text">
               <span class="brand__name">{site.name}</span>
@@ -116,7 +116,7 @@ const hashBase = onHome ? '' : base;
             </div>
           </div>
           <div class="foot__bottom">
-            <span class="mono">© 2026 {site.name}</span>
+            <span class="mono">© {new Date().getFullYear()} {site.name}</span>
             <span class="mono">Static Astro build · content held in JSON · no analytics</span>
           </div>
         </div>

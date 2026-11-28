@@ -26,6 +26,8 @@ const total = String(scenarios.length).padStart(2, '0');
       </div>
     </div>
 
+    <p class="sr-only" data-lab-status role="status" aria-live="polite" aria-atomic="true"></p>
+
     <div class="lab__grid">
       <div class="scen" role="group" aria-label="Decision Lab cases">
         {scenarios.map((s, i) => (
@@ -185,10 +187,34 @@ const total = String(scenarios.length).padStart(2, '0');
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.scen__btn'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('.panel'));
 
-  function select(id: string) {
+  const status = labRoot?.querySelector<HTMLElement>('[data-lab-status]');
+
+  function select(id: string, updateUrl = true, announce = true) {
+    const index = buttons.findIndex(b => b.dataset.scenario === id);
+    if (index === -1) return;
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.scenario === id));
     for (const p of panels) p.dataset.active = String(p.dataset.panel === id);
+    if (announce && status) {
+      const title = buttons[index].querySelector('.scen__title')?.textContent;
+      status.textContent = `Case ${index + 1} of ${buttons.length}: ${title}`;
+    }
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('case') !== id) {
+        url.searchParams.set('case', id);
+        url.hash = 'doc-lab';
+        history.pushState(null, '', url);
+      }
+    }
   }
+
+  function restoreFromUrl(announce = true) {
+    const id = new URL(window.location.href).searchParams.get('case');
+    const valid = buttons.some(b => b.dataset.scenario === id);
+    select(valid ? id! : buttons[0]?.dataset.scenario || '', false, announce);
+  }
+  restoreFromUrl(false);
+  window.addEventListener('popstate', () => restoreFromUrl());
 
   for (const button of buttons) {
     button.addEventListener('click', () => select(button.dataset.scenario!));
