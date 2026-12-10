@@ -239,7 +239,7 @@ export async function createDesk({ canvas, reduceMotion: motionPref = false }) {
   cdcCtx.strokeStyle = 'rgba(25,25,19,0.25)'; cdcCtx.lineWidth = 2;
   cdcCtx.beginPath(); cdcCtx.moveTo(36, 176); cdcCtx.lineTo(476, 176); cdcCtx.stroke();
   cdcCtx.fillStyle = '#1f5138'; cdcCtx.font = '18px ui-monospace, monospace';
-  cdcCtx.fillText('ferdinandlauren78@gmail.com', 36, 222);
+  cdcCtx.fillText('FERDINANDLAUREN.VERCEL.APP', 36, 222);
   cdcCtx.fillStyle = 'rgba(25,25,19,0.45)'; cdcCtx.font = '14px ui-monospace, monospace';
   cdcCtx.fillText('BANDAR LAMPUNG', 36, 288);
   const cardTex = new CanvasTexture(cdc);

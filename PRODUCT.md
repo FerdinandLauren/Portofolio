@@ -34,7 +34,7 @@ The site is sent as a link in job applications and on the CV. It must work when 
 ## Brand Commitments
 
 - Name: Ferdinand Lauren. Location line: "Bandar Lampung, Indonesia".
-- Contact: mailto ferdinandlauren78@gmail.com; LinkedIn (new tab); GitHub. CV link configurable, hidden while null.
+- Contact: the portfolio URL is the only public contact channel. LinkedIn and GitHub remain profile links. CV link is configurable and hidden while null.
 - The user pinned https://andrewreff.com/ as the visual direction reference (editorial confidence, oversized name, concise project index). It is a direction, not a layout to copy.
 - Dealbreaker (user's words): anything that looks like a template or AI slop.
 

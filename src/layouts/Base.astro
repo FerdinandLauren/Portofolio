@@ -55,7 +55,7 @@ const hashBase = onHome ? '' : base;
       description: site.positioning,
       address: { '@type': 'PostalAddress', addressLocality: 'Bandar Lampung', addressCountry: 'ID' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Lampung' },
-      email: `mailto:${site.contact.email}`,
+      url: site.contact.website,
       sameAs: [site.contact.linkedin, site.contact.github],
     })} />
   </head>
@@ -80,7 +80,7 @@ const hashBase = onHome ? '' : base;
             <a href={`${hashBase}#doc-lab`}>Lab</a>
             <a href={`${hashBase}#doc-projects`}>Work</a>
             <a href={`${hashBase}#doc-about`}>About</a>
-            <a class="masthead__cta" href={`mailto:${site.contact.email}`}>Email me</a>
+            <a class="masthead__cta" href={`${hashBase}#doc-contact`}>Contact</a>
           </nav>
         </div>
       </header>
@@ -108,7 +108,7 @@ const hashBase = onHome ? '' : base;
               <a href={`${hashBase}#doc-about`}>About</a>
             </nav>
             <div class="foot__contact">
-              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+              <a href={site.contact.website}>ferdinandlauren.vercel.app</a>
               <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               <a href={site.contact.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
               {site.contact.cv && <a href={site.contact.cv}>CV (PDF) <span aria-hidden="true">↓</span></a>}

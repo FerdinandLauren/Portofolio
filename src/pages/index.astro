@@ -111,7 +111,7 @@ const scenes = [
         </ol>
         <div class="idx__foot">
           <button class="idx__switch mono" type="button" data-xp-open aria-haspopup="dialog" aria-controls="xps">Change experience</button>
-          <a class="idx__mail" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <a class="idx__mail" href={site.contact.website}>ferdinandlauren.vercel.app</a>
           <p class="idx__note mono">Scroll is the story. The index is a shortcut.</p>
         </div>
       </div>
@@ -171,7 +171,7 @@ const scenes = [
         </p>
         <p class="hero__actions">
           <a class="hero__cta" href="#doc-projects">See the work</a>
-          <a class="hero__mail" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <a class="hero__mail" href="#doc-contact">Contact details</a>
         </p>
       </div>
       <a class="hero__cue" href="#doc-about">
@@ -356,12 +356,12 @@ const scenes = [
         <div class="dpanel__body">
           <p class="dpanel__lede">I am looking for an internship, trainee programme or junior position in IT business analysis, ERP functional consulting or digital transformation. If your team needs someone who reads the process before proposing the system, I would like to hear from you.</p>
           <dl class="dpanel__links">
-            <div><dt>Email</dt><dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd></div>
+            <div><dt>Portfolio</dt><dd><a href={site.contact.website}>ferdinandlauren.vercel.app</a></dd></div>
             <div><dt>LinkedIn</dt><dd><a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">{site.contact.linkedin.replace('https://','')}</a></dd></div>
             <div><dt>GitHub</dt><dd><a href={site.contact.github} target="_blank" rel="noopener noreferrer">{site.contact.github.replace('https://','')}</a></dd></div>
           </dl>
           <p class="dproject__links" style="margin-top:1.2rem">
-            <a href={`mailto:${site.contact.email}?subject=Junior%20analyst%20role%20-%20Ferdinand%20Lauren`}>Email me about a role →</a>
+            <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
           </p>
           <p class="dpanel__note mono">{site.location} · {site.cohort} · internship / trainee / junior</p>
           </div>
@@ -385,7 +385,7 @@ const scenes = [
           <a href="#doc-journey">Now</a>
         </nav>
         <div class="colophon__contact">
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <a href={site.contact.website}>ferdinandlauren.vercel.app</a>
           <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a href={site.contact.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>

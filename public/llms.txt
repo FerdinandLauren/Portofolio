@@ -41,8 +41,8 @@ client engagements.
 
 ## Contact
 
-- Email: ferdinandlauren78@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ferdinand-lauren-3853b5375/
+- Portfolio: https://ferdinandlauren.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/ferdinand-lauren/
 - GitHub: https://github.com/FerdinandLauren
 
 ## Source

@@ -98,8 +98,8 @@ If the repository is named `<user>.github.io`, build without `BASE_PATH` (base s
 
 ## Contact data (centralised in src/data/site.json)
 
-Filled: `email`, `linkedin`, `github`. Rendered in the contact section and the footer, and emitted
-as Person structured data.
+Filled: `website`, `linkedin`, `github`. The portfolio URL is the only public contact channel.
+LinkedIn and GitHub remain profile links. The website URL is emitted as Person structured data.
 
 Still optional: `cv`, currently `null`, so no CV link is rendered at all (no dead button). Put the
 PDF in `public/` and set `cv` to `"/cv-ferdinand-lauren.pdf"` when it exists.
