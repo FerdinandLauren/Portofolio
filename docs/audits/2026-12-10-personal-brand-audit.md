@@ -143,7 +143,7 @@ The hero and About now describe an early-career AI and business-systems professi
 
 | Project | Status | Evidence |
 |---|---|---|
-| Prompt-Scope | VERIFIED | Public repository owned by FerdinandLauren; commits use the GitHub-linked identity; 293 tests documented |
+| Prompt-Scope | VERIFIED | Public repository owned by FerdinandLauren; commits use the GitHub-linked identity; 329 tests passed in the December 2026 rerun |
 | GYM-QR | VERIFIED | Public repository owned by FerdinandLauren; commits use the linked email; detailed PRD and acceptance scenarios present |
 | LKY-chatbot | VERIFIED | Public repository owned by FerdinandLauren; commits use the GitHub noreply identity; screenshot and tests present |
 | business-analyst-workbench | VERIFIED | Public repository owned by FerdinandLauren; commits use the linked email; tests present |
@@ -176,7 +176,7 @@ MarketPulse may be described as an independent project owned by the account, but
 ### Repository evidence
 
 - GYM-QR: PHP and Composer were unavailable, so the PHP suite was not rerun. The current repository status document reports 118 tests, PHPStan clean, Pint clean and a passing build.
-- Prompt-Scope: the repository README and testing report document 293 passing Vitest tests, typecheck, lint, accessibility and responsive checks. This audit did not rerun that external repository.
+- Prompt-Scope: `npm test` passed 329 Vitest tests in the December 2026 verification run after clearing provider credentials from the test process. The repository also documents typecheck, lint, accessibility and responsive checks.
 - LKY-chatbot, business-analyst-workbench, the BI dashboard and MarketPulse were inspected from cloned source and README evidence. Their own test suites were not rerun in this audit.
 
 ## Remaining factual questions

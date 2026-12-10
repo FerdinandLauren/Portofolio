@@ -15,7 +15,7 @@ validated in client engagements.
 ## What this site contains
 
 - Two in-depth case studies and five supporting project entries.
-- PromptScope: a guided prompt-engineering studio. Next.js 16 and TypeScript, 293 Vitest tests,
+- PromptScope: a guided prompt-engineering studio. Next.js 16 and TypeScript, 329 Vitest tests,
   Demo Mode that runs without an API key, 0 axe violations across seven routes in both themes.
   Featured on the home page and documented at /work/prompt-scope. No claim of measured model
   improvement.

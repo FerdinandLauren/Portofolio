@@ -72,7 +72,7 @@
   "verify": {
     "summary": "Verification here is a test suite plus a labelling rule: every claim in the interface has an owner, and anything the tool cannot check is marked as a limitation instead of being smoothed over. The numbers below are quoted from the repository's README and docs; I did not re-run the suite on this machine to produce this page.",
     "metrics": [
-      { "label": "Automated tests", "value": "293", "detail": "Vitest: config and domain integrity, discovery, draft composition, scoring, comparison, validation, routing, key handling, theming", "evidence": "verified" },
+      { "label": "Automated tests", "value": "329 passed", "detail": "Vitest rerun in December 2026: config and domain integrity, discovery, draft composition, scoring, comparison, validation, routing, key handling, theming", "evidence": "verified" },
       { "label": "Typecheck and lint", "value": "In npm run check", "detail": "TypeScript strict and ESLint run before the test suite", "evidence": "verified" },
       { "label": "Accessibility scan", "value": "0 axe violations", "detail": "Seven routes in both themes, re-confirmed after the guided builder landed", "evidence": "verified" },
       { "label": "Contrast", "value": "Tested, not eyeballed", "detail": "Both palettes must clear WCAG AA: 7:1 for body text, 4.5:1 for metadata and status pairs", "evidence": "verified" },
@@ -80,7 +80,7 @@
       { "label": "Guided flow QA", "value": "End to end", "detail": "Demo Mode: sample fill, interview, labelled brief, tuning, analyzer handoff, 390 px mobile pass", "evidence": "verified" },
       { "label": "Business outcome", "value": "Not measured", "detail": "No deployment, no baseline, no user study; no claim that a prompt improves model output", "evidence": "none" }
     ],
-    "commands": "npm run check                    → typecheck + lint + 293 tests\nnode scripts/qa-guided-flow.mjs  → Demo Mode end to end, 390 px pass\nnode scripts/qa-guided-live.mjs  → Live Mode discovery/generation + fallback labels",
+    "commands": "npm run check                    → typecheck + lint + 329 tests\nnode scripts/qa-guided-flow.mjs  → Demo Mode end to end, 390 px pass\nnode scripts/qa-guided-live.mjs  → Live Mode discovery/generation + fallback labels",
     "commandsNote": "Quoted from the repository README. The suite runs against the app's own configuration and a local browser; no external service is required for the Demo Mode pass.",
     "gaps": [
       "Scores vary between runs and models; a score is a diagnostic, not a constant.",

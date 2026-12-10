@@ -11,7 +11,7 @@
     "facts": [
       ["Built", "Guided discovery, prompt generation, eight-dimension analyzer, improver and version comparison"],
       ["Stack", "Next.js 16 · React 19 · TypeScript (strict)"],
-      ["Tested", "293 Vitest tests, plus Puppeteer harnesses for the guided flow"],
+      ["Tested", "329 Vitest tests passed in December 2026, plus Puppeteer harnesses for the guided flow"],
       ["Boundary", "Demo Mode reasons over keywords; no claim that a prompt improves model output"]
     ],
     "visual": "prompt"

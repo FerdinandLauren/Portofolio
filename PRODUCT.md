@@ -41,7 +41,7 @@ The site is sent as a link in job applications and on the CV. It must work when 
 ## Evidence on Hand
 
 - GYM-QR repository: PRD v1.2 (1,166 lines), UAT with 15 scenarios AT-01..AT-15 (execution evidence column empty, must not be presented as executed), 118 tests, Pint clean, PHPStan clean and a passing build at the last documented check. PHP and Composer were unavailable in the audit environment, so these PHP checks were not rerun for the portfolio update.
-- PromptScope repository: 293 documented Vitest tests, typecheck and lint in the check command, Demo Mode, and documented accessibility and responsive checks. Portfolio claims remain tied to the repository README and testing report.
+- PromptScope repository: 329 Vitest tests passing in the December 2026 verification run, typecheck and lint in the check command, Demo Mode, and documented accessibility and responsive checks. Portfolio claims remain tied to the repository README, testing report and rerun.
 - LKY-chatbot repository: evidence-grounded RAG with verbatim quote verification, extractive fallback and documented evaluation limits.
 - MarketPulse repository: independent property-news and content workbench. Repository ownership is verified; commit author identity is not linked to the GitHub account, so no individual line-authorship claim is made.
 - Business Intelligence Dashboard: documented unit, browser and API tests; no AI service and no claimed business outcome.
