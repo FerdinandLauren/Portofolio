@@ -1,8 +1,8 @@
 # Ferdinand Lauren, The Systems Workbench
 
-A static portfolio for entry-level IT business analyst / ERP functional consultant roles.
-Built around two honest case studies (PromptScope and GYM-QR), a four-stage working approach, and an
-interactive Decision Lab.
+A static portfolio for entry-level AI solutions, business systems analysis, automation and technology
+implementation roles. Built around two deep case studies (PromptScope and GYM-QR), five supporting AI
+and business-system builds, a four-stage working approach, and an interactive Decision Lab.
 
 Stack: Astro 5, static output, no UI framework, no CSS framework. Three routes.
 
@@ -26,7 +26,8 @@ src/
   data/projects/gym-qr.json      # the GYM-QR case study (all copy + evidence + metrics)
   data/projects/prompt-scope.json # the PromptScope case study (problem, constraints, design, verification)
   data/projects/supporting.json  # the "also in the drawer" list, one entry per project
-  data/work.json                 # curated index: featured entry + four selected projects
+  data/work.json                 # curated index: featured entry + six selected projects
+  docs/audits/                   # LinkedIn and GitHub audit reports plus ready-to-use copy
   lib/promptscope-lab.mjs        # decision rules used by the Lab, plus the 4 PromptScope scenarios
   components/Approach.astro      # selectable observe → define → design → verify panels
   components/CaseFileTeaser.astro# the featured case file band on the home page
@@ -70,26 +71,23 @@ browser and labels each case as verified in code + test. It does not run the Nex
 call a provider, and says so on the page. Without JavaScript, all four cases remain readable and the
 scenario buttons are hidden.
 
-## Deploy (GitHub Pages)
+## Deploy (Vercel)
 
-The site is static. For a project page at `https://<user>.github.io/portfolio/`, build with the
-base path set:
-
-```bash
-BASE_PATH=/portfolio/ npm run build
-```
-
-Then publish `dist/`. A minimal workflow is in `.github/workflows/deploy.yml`; set the repository
-Pages source to "GitHub Actions".
-
-If the repository is named `<user>.github.io`, build without `BASE_PATH` (base stays `/`).
+The production site is `https://ferdinandlauren.vercel.app/`. Vercel builds the static Astro output
+with `npm run build` and publishes `dist/`. The canonical Astro site URL is set in `astro.config.mjs`.
 
 ## Evidence rules this site follows
 
 - The GYM-QR project is labelled a self-initiated concept everywhere. It is never described as
   client work, and no business result is claimed.
-- Every number on the page is reproducible from the GYM-QR repository: 1,166-line PRD, 15 acceptance
-  scenarios, 130 passing tests with 849 assertions, Pint clean, one PHPStan level-6 error.
+- The GYM-QR page quotes the repository's current status document: 1,166-line PRD, 15 acceptance
+  scenarios, 118 documented tests, Pint clean, PHPStan clean and a passing build at the last recorded
+  check. The page states that PHP and Composer were unavailable in the audit environment, so those
+  PHP checks were not rerun for this site update.
+- MarketPulse ownership is verified at repository level: the public repository belongs to
+  FerdinandLauren and the authenticated account has admin access. Its commit author identity is a
+  local project identity, not linked to the GitHub profile, so the site does not use it as proof of
+  individual line authorship.
 - The Decision Lab re-implements the documented rules; it does not run the application or call a
   provider.
 - AI is presented as a reviewed drafting tool. No time saving, prompt history or line ratio is
@@ -104,8 +102,8 @@ LinkedIn and GitHub remain profile links. The website URL is emitted as Person s
 Still optional: `cv`, currently `null`, so no CV link is rendered at all (no dead button). Put the
 PDF in `public/` and set `cv` to `"/cv-ferdinand-lauren.pdf"` when it exists.
 
-Also check: `location` ("Bandar Lampung, Indonesia"), `education`, `cohort` ("2022 cohort"),
-`availability`.
+Also check: `location` ("Bandar Lampung, Indonesia"), `education`, `educationStatus` ("Completed")
+and `availability`.
 
 In `src/data/projects/gym-qr.json`: `period` ("2026"), `status`, and the copy under
 `observe` / `analyse` / `reflect`, which should sound like you.
@@ -135,20 +133,20 @@ or the "Change experience" chip:
 Desktop and landscape keep the original full-stage cinematic scroll. The colophon is hidden in the
 phone 3D experience (its links live in the Contact window and the Explore sheet).
 
-## Verification performed (29 Oct 2026; re-checked 12 Nov 2026)
+## Verification performed (10 Dec 2026)
 
 - `npm run build`: 3 pages built (`/`, `/work/gym-qr/`, `/work/prompt-scope/`), no errors.
 - `npm test`: 15 tests pass (Lab rules, deep link and keyboard states).
-- Rendered at 1440, 1280, 1024, 768, 390 and 360 px in Chromium: `scrollWidth === viewport` at
-  every width on all three routes, no horizontal overflow.
-- Every same-page and cross-page anchor on all three routes resolves; no console messages or uncaught
-  page errors.
-- Keyboard: Arrow keys move between Decision Lab cases and approach stages; focus stays on the
-  selected control and the panel updates.
-- No-JavaScript fallback: all four Lab cases and all four approach stages remain visible; the
-  selectors are hidden rather than left as dead controls.
-- Colour contrast checked against the token pairs used for text (paper/ink, forest/cream,
-  board/cream, lime-on-forest, amber-on-board).
+- Playwright checked all three routes at 1440, 390 and 360 px: every response was 200,
+  `scrollWidth === viewport`, every same-page anchor resolved and there were no console or page
+  errors.
+- Playwright interaction checks passed for the Decision Lab keyboard selection, scene navigation,
+  first-visit experience selector, Classic and Interactive 3D switching, Explore dialog and Change
+  experience dialog.
+- All five supporting project entries render in the home document.
+- The first build attempt hit a Windows temp-file permission error in esbuild. Re-running with a
+  workspace-local temporary directory produced a clean build.
 
 Not performed: cross-browser testing beyond Chromium, Lighthouse scoring, screen-reader testing,
-and a manual UAT run of the GYM-QR system itself (none is recorded in that repository).
+and a manual UAT run of the GYM-QR system itself. The GYM-QR PHP suite was not rerun because PHP and
+Composer are unavailable in this environment.

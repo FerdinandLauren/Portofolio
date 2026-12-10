@@ -8,15 +8,15 @@ web
 
 ## Users
 
-Primary: recruiters and hiring managers at ERP consultancies, system integrators, and IT consulting firms. Their situation: screening entry-level candidates quickly, often non-technical or semi-technical. Their job: decide within a few minutes whether this candidate thinks in a structured way and is worth an interview.
+Primary: recruiters and hiring managers in AI-enabled product teams, business-technology consultancies, system integrators, enterprise technology groups and digital transformation teams. Their situation: screening early-career candidates quickly, often across mixed technical and business roles. Their job: decide within a few minutes whether this candidate can connect requirements, implementation and verification and is worth an interview.
 
 ## Product Purpose
 
-A one-page portfolio that makes Ferdinand Lauren's way of thinking legible to a recruiter: how he observes a real process, derives rules, designs system behavior, and verifies it against evidence. Success = interview invitations for internship/trainee/junior positions as ERP Functional Consultant or IT Business Analyst. The site must read as the work of an early-career analyst, not a senior consultant.
+A one-page portfolio that makes Ferdinand Lauren's way of thinking legible to a recruiter: how he observes a real process, derives rules, designs AI or software behavior, and verifies it against evidence. Success = interview invitations for internship, trainee and junior positions in AI solutions, AI automation, business systems analysis, IT business analysis or technology implementation. The site must read as the work of an early-career professional, not a senior engineer or established AI architect.
 
 ## Positioning
 
-Early-career analyst who documents the full reasoning chain (observation → requirements → system rules → verification) and can show the artifacts (PRD, state machines, UAT scenarios, an interactive decision simulator). Neighboring portfolios show projects; this one shows how the candidate thinks.
+Early-career AI and business-systems professional who documents the full reasoning chain (observation → requirements → system rules → verification) and can show the artifacts (PRD, state machines, UAT scenarios, tested AI workflows, an interactive decision simulator). The portfolio connects applied AI projects with process analysis rather than presenting technology as a list of tools.
 
 ## Operating Context
 
@@ -40,7 +40,11 @@ The site is sent as a link in job applications and on the CV. It must work when 
 
 ## Evidence on Hand
 
-- GYM-QR repository: PRD v1.2 (1,166 lines), UAT with 15 scenarios AT-01..AT-15 (execution evidence column empty, must not be presented as executed), 130 passing tests / 849 assertions verified locally, PHPStan level 6 with 1 known error, CI red on static analysis.
+- GYM-QR repository: PRD v1.2 (1,166 lines), UAT with 15 scenarios AT-01..AT-15 (execution evidence column empty, must not be presented as executed), 118 tests, Pint clean, PHPStan clean and a passing build at the last documented check. PHP and Composer were unavailable in the audit environment, so these PHP checks were not rerun for the portfolio update.
+- PromptScope repository: 293 documented Vitest tests, typecheck and lint in the check command, Demo Mode, and documented accessibility and responsive checks. Portfolio claims remain tied to the repository README and testing report.
+- LKY-chatbot repository: evidence-grounded RAG with verbatim quote verification, extractive fallback and documented evaluation limits.
+- MarketPulse repository: independent property-news and content workbench. Repository ownership is verified; commit author identity is not linked to the GitHub account, so no individual line-authorship claim is made.
+- Business Intelligence Dashboard: documented unit, browser and API tests; no AI service and no claimed business outcome.
 - Supporting repos (coursework): Prak_WebLanjut, wuish, UAS-DSP, DSP, BMI_Calculator, pastebin.
 - No CV PDF yet. No photography of the subject. No testimonials.
 

@@ -1,10 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Deploy target: GitHub Pages. If the site lives at
-// https://<user>.github.io/portfolio/, build with BASE_PATH=/portfolio.
+// Deploy target: Vercel. BASE_PATH remains available for local or alternate hosting.
 export default defineConfig({
-  site: 'https://ferdinandlauren.github.io',
+  site: 'https://ferdinandlauren.vercel.app',
   base: process.env.BASE_PATH || '/',
   output: 'static',
   build: { inlineStylesheets: 'auto' },

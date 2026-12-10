@@ -111,7 +111,7 @@ const scenes = [
         </ol>
         <div class="idx__foot">
           <button class="idx__switch mono" type="button" data-xp-open aria-haspopup="dialog" aria-controls="xps">Change experience</button>
-          <a class="idx__mail" href={site.contact.website}>ferdinandlauren.vercel.app</a>
+          <a class="idx__site" href={site.contact.website}>ferdinandlauren.vercel.app</a>
           <p class="idx__note mono">Scroll is the story. The index is a shortcut.</p>
         </div>
       </div>
@@ -157,17 +157,17 @@ const scenes = [
     <section class="scene scene--hero" id="scene-desk" data-scene="desk" aria-labelledby="hero-name">
       <div class="hero">
         <p class="hero__role">
-          Systems Analyst <span aria-hidden="true">|</span>
-          IT Business Analyst <span aria-hidden="true">|</span>
-          ERP Functional Consultant
+          AI Solutions &amp; Business Systems <span aria-hidden="true">|</span>
+          Applied AI <span aria-hidden="true">|</span>
+          Requirements &amp; Process Automation
         </p>
         <h1 class="hero__name" id="hero-name">{site.name}</h1>
-        <p class="hero__line">I turn observations into <em>systems people can rely on</em>.</p>
+        <p class="hero__line">{site.headline}</p>
         <p class="hero__note">{site.positioning}</p>
         <p class="hero__meta">
           <span>{site.location}</span>
           <span>{site.education}</span>
-          <span>{site.cohort}</span>
+          <span>{site.educationStatus}</span>
         </p>
         <p class="hero__actions">
           <a class="hero__cta" href="#doc-projects">See the work</a>
@@ -187,17 +187,17 @@ const scenes = [
           <p class="dpanel__scene"><span class="mono">01</span> About</p>
           <h2 class="dpanel__title" id="about-title">Who is at this desk</h2>
           <div class="dpanel__body">
-          <p class="dpanel__lede">Computer Science undergraduate at Universitas Lampung, working towards IT business analysis and ERP functional consulting.</p>
+          <p class="dpanel__lede">Computer Science graduate combining applied AI with business systems analysis, requirements and practical implementation.</p>
           <dl class="dpanel__facts">
             <div><dt>Based in</dt><dd>{site.location}</dd></div>
-            <div><dt>Studying</dt><dd>{site.education}</dd></div>
-            <div><dt>Cohort</dt><dd>{site.cohort}</dd></div>
-            <div><dt>Working towards</dt><dd>ERP functional consultant · IT business analyst</dd></div>
-            <div><dt>Open to</dt><dd>Internship, trainee programme, junior position</dd></div>
+            <div><dt>Education</dt><dd>{site.education} · {site.educationStatus}</dd></div>
+            <div><dt>Focus</dt><dd>Applied AI · business systems · process automation</dd></div>
+            <div><dt>English</dt><dd>TOEFL Unila score 527</dd></div>
+            <div><dt>Open to</dt><dd>Entry-level AI, analyst and implementation roles</dd></div>
           </dl>
-          <p>The problems I enjoy are operational: a request that arrives through three channels, an approval nobody owns, a goods receipt that does not match the order. Before software can help, someone has to describe the process, separate what was observed from what was assumed, and write the rule down.</p>
-          <p>My degree gives me the technical vocabulary (data models, state, APIs, tests), but the work I want sits earlier: process mapping, requirements, and acceptance criteria. That is why every case study here starts with a process, not a screen.</p>
-          <p>I have no industry experience yet. What I can show is how I practise: documented requirements, traceable decisions, and an honest note on what remains unverified.</p>
+          <p>The problems I enjoy sit where business work and technology meet: a request that arrives through three channels, an approval nobody owns, or an AI workflow that can sound convincing without staying tied to the evidence. Before software or a model can help, someone has to describe the process, separate what was observed from what was assumed, and write the rule down.</p>
+          <p>My work follows Observe, Define, Design and Verify. I read how an operation runs, turn friction into requirements, model the behaviour, then check it with tests or acceptance scenarios. That sequence connects my systems analysis foundation with applied AI projects such as PromptScope, The LKY Perspective and MarketPulse.</p>
+          <p>I have worked across information management, requirements documentation, application design support, SOP development and teaching assistance. I am now looking for an early-career team where I can contribute to AI solutions, automation, business systems analysis or technology implementation and keep learning from real delivery work.</p>
           </div>
         </div>
       </article>
@@ -352,9 +352,9 @@ const scenes = [
       <article class="dpanel" id="doc-contact">
         <div class="dpanel__inner">
         <p class="dpanel__scene"><span class="mono">07</span> Contact</p>
-        <h2 class="dpanel__title" id="contact-title">Hiring a junior analyst?</h2>
+        <h2 class="dpanel__title" id="contact-title">Hiring for an early-career AI or systems role?</h2>
         <div class="dpanel__body">
-          <p class="dpanel__lede">I am looking for an internship, trainee programme or junior position in IT business analysis, ERP functional consulting or digital transformation. If your team needs someone who reads the process before proposing the system, I would like to hear from you.</p>
+          <p class="dpanel__lede">I am looking for an internship, trainee programme or junior position in AI solutions, AI automation, business systems analysis, IT business analysis or technology implementation. If your team needs someone who understands the process before proposing the system, I would like to hear from you.</p>
           <dl class="dpanel__links">
             <div><dt>Portfolio</dt><dd><a href={site.contact.website}>ferdinandlauren.vercel.app</a></dd></div>
             <div><dt>LinkedIn</dt><dd><a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">{site.contact.linkedin.replace('https://','')}</a></dd></div>
@@ -363,7 +363,7 @@ const scenes = [
           <p class="dproject__links" style="margin-top:1.2rem">
             <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
           </p>
-          <p class="dpanel__note mono">{site.location} · {site.cohort} · internship / trainee / junior</p>
+          <p class="dpanel__note mono">{site.location} · {site.educationStatus} degree · entry level</p>
           </div>
         </div>
       </article>
@@ -517,8 +517,8 @@ const scenes = [
     /* ============================================================
        EXPERIENCE MODES (phones only)
        One page, two presentations. "3d" is the workspace window;
-       "classic" is the document version. Everything below — the
-       anchors, the active section, the sheet, the object taps —
+       "classic" is the document version. Everything below, including the
+       anchors, the active section, the sheet and the object taps,
        talks to the same section elements, so both entries stay in
        sync. The choice lives in sessionStorage and survives a
        refresh; it is never written to history, so fragment links

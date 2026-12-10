@@ -8,7 +8,7 @@
   "period": "2026",
   "type": "concept",
   "typeLabel": "Independent concept, not client work",
-  "status": "Backend milestones M0–M5 complete; member, cashier and admin interfaces still provisional",
+  "status": "Backend milestones M0-M5 documented; member, cashier and admin interfaces still provisional",
   "repository": "https://github.com/FerdinandLauren/GYM-QR",
   "stack": ["PHP 8.3", "Laravel 11", "MySQL 8.4", "Redis", "Laravel Reverb", "PHPUnit"],
   "boundary": "This is a self-initiated system concept built from my own observation of how gyms run their front desk. No gym owner commissioned it, no gym owner approved the requirements, and it has not been deployed or used by real members. Everything below is either implemented behaviour, a documented requirement, or a stated assumption, never a measured business result.",
@@ -81,9 +81,10 @@
     "metrics": [
       { "label": "PRD length", "value": "1,166 lines", "detail": "Personas, journeys, state machines, FR/NFR, DDL, API spec, decision log", "evidence": "verified" },
       { "label": "Acceptance scenarios", "value": "15", "detail": "AT-01 to AT-15 in docs/UAT.md, with an empty evidence column", "evidence": "verified" },
-      { "label": "Automated tests", "value": "130 passing", "detail": "849 assertions, run locally on 29 Oct 2026 with PHP 8.3.16, MySQL 8.4.3, Redis 5.0.14", "evidence": "verified" },
-      { "label": "Code style", "value": "Pint clean", "detail": "vendor/bin/pint --test passes", "evidence": "verified" },
-      { "label": "Static analysis", "value": "1 error at level 6", "detail": "larastan.noEnvCallsOutsideOfConfig in AppServiceProvider.php:67, the reason CI is red at HEAD", "evidence": "verified" },
+      { "label": "Automated tests", "value": "118 documented", "detail": "The current AGENTS.md records 118 tests. PHP and Composer were unavailable in this audit environment, so the suite was not rerun here", "evidence": "documented" },
+      { "label": "Code style", "value": "Pint clean", "detail": "The repository status document records a clean Pint check", "evidence": "documented" },
+      { "label": "Static analysis", "value": "PHPStan clean", "detail": "The repository status document records no PHPStan errors; this audit did not rerun PHP tooling", "evidence": "documented" },
+      { "label": "Build", "value": "Passing at last check", "detail": "The repository status document records a successful frontend build", "evidence": "documented" },
       { "label": "Business outcome", "value": "Not measured", "detail": "No deployment, no baseline queue time, no user feedback", "evidence": "none" }
     ],
     "uat": [
@@ -124,7 +125,7 @@
     ],
     "next": [
       "Spend time at a gym with the owner and staff, and replace the hypotheses with observations.",
-      "Fix the one static-analysis error and keep CI green so the suite result is visible to anyone.",
+      "Rerun the documented PHP suite and static analysis in a PHP 8.3 environment, then publish the exact result.",
       "Run the 15 acceptance scenarios by hand and fill the evidence column with real output.",
       "Calibrate the geofence radius on site, and test the scan flow with a cashier during peak hours."
     ]

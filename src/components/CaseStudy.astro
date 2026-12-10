@@ -338,14 +338,14 @@ const stages = [
               <span>What a reader can reproduce today</span>
             </summary>
             <div class="artifact__body">
-              <pre class="codeblock"><code>php artisan test        → 130 passed, 849 assertions
-vendor/bin/pint --test  → passed
-vendor/bin/phpstan analyse → 1 error, level 6 (AppServiceProvider.php:67)
-CI on main              → failing at static analysis, tests skipped</code></pre>
+              <pre class="codeblock"><code>Repository status       → 118 tests documented
+vendor/bin/pint --test  → clean at last documented check
+vendor/bin/phpstan analyse → clean at last documented check
+npm run build           → passing at last documented check</code></pre>
               <p class="fine">
-                Run on 29 October 2026 against the repository at its current commit, with PHP 8.3.16,
-                MySQL 8.4.3 and Redis 5.0.14. The one static-analysis error is why the pipeline is
-                red; it is the first item on my own fix list.
+                These results come from the repository status document. PHP and Composer were not
+                available in the environment used for this audit, so the PHP suite was not rerun here.
+                The documented count replaces an older portfolio claim of 130 tests and 849 assertions.
               </p>
             </div>
           </details>

@@ -29,7 +29,7 @@
     { "id": "C2", "name": "Compare like with like", "detail": "Both modes share one rubric, schema and interface; two prompts are comparable only within the same mode." },
     { "id": "C3", "name": "The server owns the total", "detail": "The browser never supplies the overall score and a model's self-reported total is not trusted; the app computes the mean of the eight dimensions." },
     { "id": "C4", "name": "Assumptions stay labelled", "detail": "Every brief section is Your input, Assumption or Recommendation; an unanswered area becomes an open question, not a guess." },
-    { "id": "C5", "name": "A failure must not look like output", "detail": "When a live call fails, the local fallback is labelled \u201cLocal draft \u2014 not an AI response\u201d." },
+    { "id": "C5", "name": "A failure must not look like output", "detail": "When a live call fails, the local fallback is labelled \u201cLocal draft: not an AI response\u201d." },
     { "id": "C6", "name": "Local by default", "detail": "History, versions and comparisons live in one browser profile; keys default to sessionStorage and can be cleared." }
   ],
 

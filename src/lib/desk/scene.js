@@ -235,7 +235,7 @@ export async function createDesk({ canvas, reduceMotion: motionPref = false }) {
   cdcCtx.fillStyle = '#191913'; cdcCtx.font = '600 30px ui-monospace, monospace';
   cdcCtx.fillText('FERDINAND LAUREN', 36, 110);
   cdcCtx.fillStyle = 'rgba(25,25,19,0.55)'; cdcCtx.font = '15px ui-monospace, monospace';
-  cdcCtx.fillText('IT BUSINESS ANALYST', 36, 142);
+  cdcCtx.fillText('AI SOLUTIONS / SYSTEMS ANALYST', 36, 142);
   cdcCtx.strokeStyle = 'rgba(25,25,19,0.25)'; cdcCtx.lineWidth = 2;
   cdcCtx.beginPath(); cdcCtx.moveTo(36, 176); cdcCtx.lineTo(476, 176); cdcCtx.stroke();
   cdcCtx.fillStyle = '#1f5138'; cdcCtx.font = '18px ui-monospace, monospace';

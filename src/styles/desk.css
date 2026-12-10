@@ -1027,7 +1027,7 @@ html:not(.js) .scene--hero::before { background: rgba(8, 12, 9, 0.55); }
   .idx__list a[aria-current] .idx__n,
   .idx__list a[aria-current] .idx__label { color: var(--lime); }
   .idx__foot { display: grid; gap: 0.35rem; padding: 0.9rem 1.1rem 1.1rem; border-top: 1px solid rgba(241, 238, 228, 0.12); }
-  .idx__mail { color: var(--lime); text-decoration: none; font-size: 0.82rem; }
+.idx__site { color: var(--lime); text-decoration: none; font-size: 0.82rem; }
   .idx__note { margin: 0; font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(241, 238, 228, 0.34); }
 
   /* ---- tap feedback ---- */

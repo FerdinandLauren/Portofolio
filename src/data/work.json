@@ -28,13 +28,45 @@
     "facts": [
       ["PRD", "1,166 lines, personas, journeys, FR/NFR, DDL, API contract, decision log"],
       ["Acceptance tests", "15 scenarios written before the build"],
-      ["Automated tests", "130 passing, 849 assertions"],
+      ["Repository status", "118 tests, PHPStan clean, Pint clean and build passing at the last documented check"],
       ["Boundary", "Concept only, no gym owner, no deployment, no measured result"]
     ],
     "visual": "states"
   },
   {
     "n": "03",
+    "title": "The LKY Perspective",
+    "thesis": "Answers should end where the source stops.",
+    "context": "An evidence-grounded RAG chatbot over a curated corpus of Lee Kuan Yew speeches. The model must quote stored sources verbatim or refuse, and extractive mode still works without an API key.",
+    "meta": ["Independent research build", "Python · FastAPI · Next.js", "2026"],
+    "type": "Independent research build",
+    "href": "https://github.com/FerdinandLauren/LKY-chatbot",
+    "cta": "Open the repository",
+    "facts": [
+      ["Built", "Verbatim quote verifier, source rail, refusal path and extractive fallback"],
+      ["Tested", "Pytest suite plus a documented retrieval and citation evaluation"],
+      ["Boundary", "Independent research project, not affiliated with or representing Lee Kuan Yew"]
+    ],
+    "visual": "quote"
+  },
+  {
+    "n": "04",
+    "title": "MarketPulse",
+    "thesis": "Automate the newsroom without letting the model invent the market.",
+    "context": "A property-news intelligence and Instagram content workbench that collects Indonesian property news, checks claims against sources, scores editorial output and sends drafts for human approval.",
+    "meta": ["Independent portfolio build", "Next.js · TypeScript · n8n", "2026"],
+    "type": "Independent portfolio build",
+    "href": "https://github.com/FerdinandLauren/Market-Pulse",
+    "cta": "Open the repository",
+    "facts": [
+      ["Built", "News collection, relevance screening, AI analysis, content generation and review"],
+      ["Stack", "Next.js 16 · TypeScript · SQLite · n8n Cloud"],
+      ["Boundary", "Not affiliated with Rumah123; Instagram publishing is out of scope"]
+    ],
+    "visual": "news"
+  },
+  {
+    "n": "05",
     "title": "Business Analyst Workbench",
     "thesis": "Turn a sentence of complaint into a requirement someone can review.",
     "context": "A Streamlit tool that reads plain-language business notes and drafts candidate requirements, a BRD, process-gap observations and UAT scenarios, in English or Indonesian. Rule-based by default, so no data leaves the machine.",
@@ -50,7 +82,7 @@
     "visual": "notes"
   },
   {
-    "n": "04",
+    "n": "06",
     "title": "Arunika Flow",
     "thesis": "One request, one route, one deadline, one history.",
     "context": "A business process automation system that replaces email-and-spreadsheet approvals with configurable forms, versioned sequential approvals, per-stage SLA and an append-only audit trail. Built for a fictional industrial company.",
@@ -66,7 +98,7 @@
     "visual": "route"
   },
   {
-    "n": "05",
+    "n": "07",
     "title": "BI & Decision Support",
     "thesis": "Every number computed, no chart value typed by hand.",
     "context": "A decision-support workspace for a fictional B2B distributor: executive KPIs, then sales, inventory, operations and finance views over one SQLite dataset, with rule-based insights and a suggested action for each risk.",

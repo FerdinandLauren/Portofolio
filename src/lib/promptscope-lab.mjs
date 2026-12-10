@@ -14,7 +14,7 @@
  */
 
 export const DEMO_LABEL = 'DEMO DATA';
-export const DRAFT_LABEL = 'Local draft — not an AI response';
+export const DRAFT_LABEL = 'Local draft: not an AI response';
 
 const RETRYABLE = new Set([
   'rate_limit',
@@ -248,7 +248,7 @@ export const SCENARIOS = [
     checkedBy: 'Scoring and comparison tests',
     test: 'tests/scoring/calculate-score.test.ts',
     edges: [
-      'Scores outside 0–100 are rejected instead of being clamped silently.',
+      'Scores outside 0 to 100 are rejected instead of being clamped silently.',
       'A score of 100 requires all eight dimensions to be at least 96, not one perfect axis.',
     ],
     evidence: 'verified',

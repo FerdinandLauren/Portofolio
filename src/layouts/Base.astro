@@ -9,8 +9,8 @@ interface Props {
   desk?: boolean;
 }
 const {
-  title = `${site.name}, IT business analyst / ERP functional consultant`,
-  description = 'The Systems Workbench: how I observe business processes, define requirements, design system behaviour and verify it.',
+  title = `${site.name}, AI solutions and business systems analyst`,
+  description = 'The Systems Workbench: how I combine business systems analysis with practical AI, requirements, process automation and verification.',
   bodyClass = '',
   desk = false,
 } = Astro.props;
@@ -19,6 +19,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 const path = Astro.url.pathname.replace(/index\.html$/, '');
 const onHome = path === base || path === base.replace(/\/$/, '');
 const hashBase = onHome ? '' : base;
+const canonicalUrl = new URL(Astro.url.pathname, site.contact.website).toString();
 ---
 
 <!doctype html>
@@ -43,18 +44,29 @@ const hashBase = onHome ? '' : base;
     <meta property="og:site_name" content={`${site.name}, Systems Workbench`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: site.name,
-      jobTitle: 'IT business analyst / ERP functional consultant (entry level)',
+      jobTitle: 'Entry-level AI solutions and business systems analyst',
       description: site.positioning,
       address: { '@type': 'PostalAddress', addressLocality: 'Bandar Lampung', addressCountry: 'ID' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Lampung' },
+      knowsAbout: [
+        'AI solutions',
+        'Prompt engineering',
+        'LLM integration',
+        'Business systems analysis',
+        'Requirements analysis',
+        'Business process automation',
+        'System analysis',
+      ],
       url: site.contact.website,
       sameAs: [site.contact.linkedin, site.contact.github],
     })} />

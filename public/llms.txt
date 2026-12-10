@@ -1,24 +1,33 @@
 # Ferdinand Lauren, The Systems Workbench
 
-Computer Science undergraduate at Universitas Lampung (2022 cohort), based in Bandar Lampung,
-Indonesia. Building towards IT business analysis and ERP functional consulting.
+Computer Science graduate from Universitas Lampung, based in Bandar Lampung, Indonesia.
+Focused on applied AI, prompt engineering, LLM workflows, business systems analysis, requirements,
+process automation and technology implementation.
 
-Positioning: entry-level. No industry experience claimed.
+Positioning: entry-level. Experience includes an AirNav Indonesia internship, teaching assistance,
+university media work and independent AI and systems projects. The AirNav internship's official title
+remains pending verification.
 
 Working sequence: observe → define → design → verify. It is a personal working approach,
-practised on one independent concept project and on coursework, not a methodology validated in
-client engagements.
+practised across independent AI and systems projects and university coursework, not a methodology
+validated in client engagements.
 
 ## What this site contains
 
-- Two in-depth case studies.
+- Two in-depth case studies and five supporting project entries.
 - PromptScope: a guided prompt-engineering studio. Next.js 16 and TypeScript, 293 Vitest tests,
   Demo Mode that runs without an API key, 0 axe violations across seven routes in both themes.
   Featured on the home page and documented at /work/prompt-scope. No claim of measured model
   improvement.
 - GYM-QR: a self-initiated gym attendance and locker management concept. It is documented as a
   concept, not client work. Includes a 1,166-line PRD, two state machines, 15 acceptance scenarios,
-  and 130 passing automated tests in the source repository.
+  and 118 tests, Pint clean, PHPStan clean and a passing build at the repository's last documented
+  check. The portfolio does not claim the PHP suite was rerun for this update.
+- The LKY Perspective: an evidence-grounded RAG chatbot that verifies quotations against a curated
+  source corpus and refuses unsupported answers. Independent research project.
+- MarketPulse: an independent property-news intelligence and Instagram content workbench with
+  source-grounded generation and human approval. Not affiliated with Rumah123; publishing is out of
+  scope.
 - Business Analyst Workbench: a Streamlit tool that turns plain-language notes into draft
   requirements, a BRD, process gaps and UAT scenarios, in English or Indonesian. Python, MIT.
 - Arunika Flow: a Laravel 12 and Livewire 3 process automation system for a fictional company,

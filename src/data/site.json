@@ -1,11 +1,11 @@
 {
   "name": "Ferdinand Lauren",
-  "headline": "I turn observations into systems people can rely on.",
-  "positioning": "Entry-level IT business analyst and ERP functional consultant. Computer Science undergraduate at Universitas Lampung, working on the layer before software: reading how an operation runs, writing what the system must do, and proving the result.",
-  "availability": "Open to internship, trainee programme and junior positions in ERP, enterprise systems and digital transformation.",
+  "headline": "I turn business problems into practical AI and system solutions.",
+  "positioning": "Computer Science graduate combining applied AI with business systems analysis. I map how work actually runs, define requirements, design practical AI and software workflows, and verify what the system does.",
+  "availability": "Open to entry-level roles in AI solutions, AI automation, business systems analysis, IT business analysis and technology implementation.",
   "location": "Bandar Lampung, Indonesia",
   "education": "S1 Ilmu Komputer, Universitas Lampung",
-  "cohort": "2022 cohort",
+  "educationStatus": "Completed 21 November 2026",
   "process": [
     {
       "n": "01",
@@ -52,7 +52,7 @@
       "artifact": "Acceptance scenarios · tests · evidence column"
     }
   ],
-  "approachCaveat": "This is my working approach, practised on one independent concept project and on coursework. It is not a methodology validated in client engagements.",
+  "approachCaveat": "This is my working approach, practised across independent AI and systems projects and university coursework. It is not a methodology validated in client engagements.",
   "contact": {
     "website": "https://ferdinandlauren.vercel.app/",
     "linkedin": "https://www.linkedin.com/in/ferdinand-lauren/",
